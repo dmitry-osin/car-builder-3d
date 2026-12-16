@@ -11,17 +11,24 @@ config_version=5
 [application]
 
 config/name="Car Builder 3D"
-config/features=PackedStringArray("4.8", "Mobile")
-config/icon="res://icon.svg"
+run/main_scene="res://Main.tscn"
+config/features=PackedStringArray("4.8", "C#", "Mobile")
+config/icon="res://Art/buttons.svg"
+config/quit_on_go_back=false
 
 [display]
 
+window/size/viewport_width=960
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/handheld/orientation=4
 
 [dotnet]
 
-project/assembly_name="Car Builder 3D"
+project/assembly_name="CarBuilder"
 
 [gui]
 
@@ -29,6 +36,7 @@ common/auto_focus_strategy=1
 
 [input_devices]
 
+pointing/emulate_mouse_from_touch=true
 joypads/ignore_joypad_on_unfocused_application=true
 
 [physics]
@@ -39,4 +47,5 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/multi_bounce_occlusion/enabled=true
