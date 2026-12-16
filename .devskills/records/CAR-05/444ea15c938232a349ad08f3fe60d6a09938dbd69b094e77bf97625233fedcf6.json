@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "444ea15c938232a349ad08f3fe60d6a09938dbd69b094e77bf97625233fedcf6",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-05",
+  "time": "2026-12-16T13:11:54.151Z",
+  "author": "Codex",
+  "snapshot": "5a25bd68f367e78fb7ebffd2629e30cd51514805eda737a9bb24224d8b7dcb18",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "5a25bd68f367e78fb7ebffd2629e30cd51514805eda737a9bb24224d8b7dcb18",
+    "observation": {
+      "criterion": "BUILD",
+      "status": "passed",
+      "observed": "dotnet build CarBuilder.sln без ошибок и предупреждений. Оба прогона 29 уровней и тест полей дисплея прошли. В arm64 APK pro.osin.games.carbuilder.app 0.4.0 (4) проверены 137 аудиоресурсов, 29 моделей, каталог, CarBuilder.dll и подписи v2/v3. SHA256 9B50462102573D69AF0189888FE6E2444CCBCF2DF58D4A9F392DD682E5412CF3. Через ADB устройство не подключено.",
+      "key": "BUILD/RU-VOICE/local/build"
+    }
+  }
+}

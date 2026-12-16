@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "6da3059af3cc91a3a3e8046f281f8b6ac52bf02379df5cf49ed65af865bdd79f",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-05",
+  "time": "2026-12-16T13:11:52.952Z",
+  "author": "Codex",
+  "snapshot": "5a25bd68f367e78fb7ebffd2629e30cd51514805eda737a9bb24224d8b7dcb18",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "5a25bd68f367e78fb7ebffd2629e30cd51514805eda737a9bb24224d8b7dcb18",
+    "observation": {
+      "criterion": "EVENTS",
+      "status": "passed",
+      "observed": "tests/play.gd PASS на 960×720 и 1600×720. Проверены речь в гараже, отсутствие повтора при старте, 188 установок обоими жестами, быстрый выбор другой карточки, прерывание при выходе и потере фокуса, похвала после последней детали велосипеда и ракеты.",
+      "key": "EVENTS/RU-VOICE/local/events"
+    }
+  }
+}

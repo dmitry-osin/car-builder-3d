@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "efd44da1ad7e1ac7e3254aebbb3e5e973c49edc923cf5b299e883353511982c9",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-05",
+  "time": "2026-12-16T13:11:52.369Z",
+  "author": "Codex",
+  "snapshot": "5a25bd68f367e78fb7ebffd2629e30cd51514805eda737a9bb24224d8b7dcb18",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "5a25bd68f367e78fb7ebffd2629e30cd51514805eda737a9bb24224d8b7dcb18",
+    "observation": {
+      "criterion": "CLIPS",
+      "status": "passed",
+      "observed": "Сверены 137 WAV, 29 названий транспорта, 102 названия деталей и 6 похвал. Подтверждены 22050 Гц, моно, ненулевая амплитуда и импорт в Godot. Прослушаны выборочные фразы и запись всего первого раунда с музыкой.",
+      "key": "CLIPS/RU-VOICE/local/clips"
+    }
+  }
+}

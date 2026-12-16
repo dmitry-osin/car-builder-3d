@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "4e06302c799e8c8ac3c9cedee664b839ba2a85453f0d4b28191e0030e2af3de2",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-05",
+  "time": "2026-12-16T13:11:53.540Z",
+  "author": "Codex",
+  "snapshot": "5a25bd68f367e78fb7ebffd2629e30cd51514805eda737a9bb24224d8b7dcb18",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "5a25bd68f367e78fb7ebffd2629e30cd51514805eda737a9bb24224d8b7dcb18",
+    "observation": {
+      "criterion": "VOLUME",
+      "status": "passed",
+      "observed": "Вид настроек проверен на 960×720. Прогон подтвердил начальные 80 %, отключение при 0 %, пробу голоса и восстановление 70 % после перезапуска при независимых громкостях музыки и эффектов. Старый беззвучный профиль остался тихим.",
+      "key": "VOLUME/RU-VOICE/local/volume"
+    }
+  }
+}
