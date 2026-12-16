@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "a0b58a4573b2fff888926fd2194f68891e7929713d3483566385453b537e22f3",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-06",
+  "time": "2026-12-16T13:23:54.126Z",
+  "author": "Codex",
+  "snapshot": "963aff463faad44672bceb61fe77a8345746ba294f6f85280d6ff47e7703eb62",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "963aff463faad44672bceb61fe77a8345746ba294f6f85280d6ff47e7703eb62",
+    "observation": {
+      "criterion": "TAKES",
+      "status": "passed",
+      "observed": "Сравнены голоса baya, kseniya и xenia. Выбрана kseniya. Прослушаны 131 название, исправленные слова, все шесть похвал и запись первого раунда с музыкой. Проверены 137 WAV 24 кГц, моно, от 0,48 до 2,63 с. Запись игры без перегрузки, пик 25847.",
+      "key": "TAKES/NARRATION/local/takes"
+    }
+  }
+}

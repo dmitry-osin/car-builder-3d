@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "c6c24b4341ced2c1e35b31af4da7165c11547b2d9df4fd260ff0d216c71d2e72",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-06",
+  "time": "2026-12-16T13:23:55.256Z",
+  "author": "Codex",
+  "snapshot": "963aff463faad44672bceb61fe77a8345746ba294f6f85280d6ff47e7703eb62",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "963aff463faad44672bceb61fe77a8345746ba294f6f85280d6ff47e7703eb62",
+    "observation": {
+      "criterion": "ANDROID",
+      "status": "passed",
+      "observed": "Сборка .NET без предупреждений. PASS на 960×720 и 1600×720 для 29 уровней, 188 установок, повторов и настроек. Сверены с импортом все 137 ресурсов в APK. Проверены подписи v2/v3 и пакет pro.osin.games.carbuilder.app 0.4.1 (5). SHA256 69474207FDEF1153BBF4AF68CEEE458A1EFB8B384BF8F1518634BACC015A141C. Физического устройства нет.",
+      "key": "ANDROID/NARRATION/local/android"
+    }
+  }
+}
