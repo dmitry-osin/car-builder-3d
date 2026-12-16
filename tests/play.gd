@@ -1,0 +1,164 @@
+extends SceneTree
+
+const SAVE := "res://.godot/playtest.json"
+var app: Node
+var levels
+var failed := false
+var shots := false
+
+func _initialize():
+    if not OS.has_feature("editor") or not "--workshop-test" in OS.get_cmdline_user_args():
+        push_error("Use the editor and -- --workshop-test")
+        quit(2)
+        return
+    shots = "--shots" in OS.get_cmdline_user_args()
+    if DisplayServer.get_name() == "headless":
+        root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+        root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE
+        root.content_scale_size = Vector2i(1600 if "--wide" in OS.get_cmdline_user_args() else 960,720)
+    levels = JSON.parse_string(FileAccess.get_file_as_string("res://Art/catalog.json"))
+    for suffix in ["", ".bak", ".tmp"]:
+        if FileAccess.file_exists(SAVE + suffix):
+            DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE + suffix))
+    run.call_deferred()
+
+func check(ok, message):
+    if not ok and not failed:
+        failed = true
+        push_error("FAIL " + message)
+        quit(1)
+
+func node(id):
+    return app.get_node_or_null("Interface/UI/" + id)
+
+func center(id):
+    var n = node(id)
+    if n == null:
+        check(false, "Missing " + id)
+        return Vector2.ZERO
+    var p = n.get_global_rect().get_center()
+    check(root.get_visible_rect().encloses(n.get_global_rect()), "offscreen " + id)
+    return p
+
+func pointer(at, down):
+    var e = InputEventMouseButton.new()
+    e.position = at
+    e.button_index = MOUSE_BUTTON_LEFT
+    e.pressed = down
+    e.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+    root.push_input(e,true)
+
+func move(a,b):
+    var e = InputEventMouseMotion.new()
+    e.position = b
+    e.relative = b-a
+    e.button_mask = MOUSE_BUTTON_MASK_LEFT
+    root.push_input(e,true)
+
+func tap(id):
+    var p = center(id)
+    pointer(p,true)
+    pointer(p,false)
+    await process_frame
+
+func shot(label):
+    if not shots: return
+    await create_timer(.48).timeout
+    await RenderingServer.frame_post_draw
+    root.get_texture().get_image().save_png("res://.godot/"+label+".png")
+
+func restart():
+    if app:
+        app.queue_free()
+        await process_frame
+    app = load("res://Main.tscn").instantiate()
+    root.add_child(app)
+    await process_frame
+    await process_frame
+
+func saved():
+    return JSON.parse_string(FileAccess.get_file_as_string(SAVE))
+
+func run():
+    await restart()
+    print("Viewport ",root.get_visible_rect())
+    check(root.get_visible_rect().size.y == 720,"viewport height")
+    await shot("menu")
+    await tap("Level1")
+    await tap("Play")
+    check(node("Play") != null and node("Card0") == null,"locked level")
+    await tap("About")
+    check(node("Title").text == "Об авторе","author page")
+    await shot("about")
+    await tap("Back")
+    await tap("Settings")
+    await shot("settings")
+    await tap("VolumeDown")
+    await tap("SpeedUp")
+    await tap("Quality")
+    check(saved().Volume == 55 and saved().Speed == 125 and not saved().High,"settings")
+    await tap("Quality")
+    await tap("Back")
+    await tap("Play")
+    await tap("Card0")
+    await shot("hint")
+    var miss = Vector2(135,270)
+    pointer(miss,true)
+    move(miss,miss+Vector2(70,0))
+    pointer(miss+Vector2(70,0),false)
+    await tap("Card1")
+    var finger = center("Card0")
+    pointer(finger,true)
+    move(finger,miss)
+    pointer(miss,false)
+    check(node("Progress").text == "0 / 5" and node("Target").visible,"miss")
+    pointer(finger,true)
+    move(finger,center("Target"))
+    app.notification(MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT)
+    pointer(center("Target"),false)
+    check(node("Progress").text == "0 / 5","interruption")
+    await tap("Home")
+    await tap("Play")
+    for i in levels.size():
+        var vehicle = levels[i]
+        check(node("Title").text==vehicle.Name, "order "+vehicle.Id)
+        var count = vehicle.Parts.size()
+        for j in count:
+            if node("Card"+str(j)) == null: await tap("More")
+            var card = "Card"+str(j)
+            if j%2==0:
+                await tap(card)
+                check(node("Hint").text==vehicle.Parts[j].Name,"part name")
+                await tap("Target")
+            else:
+                var a = center(card)
+                pointer(a,true)
+                await process_frame
+                var b = center("Target")
+                move(a,b)
+                pointer(b,false)
+                await process_frame
+            if failed: return
+            check(node("Progress").text == "%d / %d" % [j+1,count],"fit "+vehicle.Id+str(j))
+            if i==0 and j==0:
+                await restart()
+                await tap("Play")
+                check(node("Progress").text == "1 / 5","restore")
+                await tap("Card0")
+                check(not node("Target").visible,"duplicate")
+        check(node("Next") != null and saved().Done.size() == i+1, "unlock")
+        print("PASS ", vehicle.Id," ", count)
+        if i in [0,3,6,8,10,16,18]: await shot(vehicle.Id)
+        if i==0:
+            await tap("Again")
+            check(node("Progress").text == "0 / 5","replay")
+            await tap("Home")
+            await tap("Level1")
+            await tap("Play")
+        else: await tap("Next")
+    await restart()
+    check(node("Name").text.contains(levels[-1].Name) and saved().Done.size()==19,"final menu")
+    print("PASS all 19 levels, 122 placements, both gestures, cancel, restart, replay, settings")
+    app.queue_free()
+    await create_timer(.6).timeout
+    quit(0)
