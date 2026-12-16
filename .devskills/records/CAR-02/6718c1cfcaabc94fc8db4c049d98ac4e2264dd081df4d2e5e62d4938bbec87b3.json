@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "6718c1cfcaabc94fc8db4c049d98ac4e2264dd081df4d2e5e62d4938bbec87b3",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-02",
+  "time": "2026-12-16T03:25:14.119Z",
+  "author": "Codex",
+  "snapshot": "f1b0ff13713f1b26fcfd20f6f9c048ed91e54ee01d846a19e94e704b81570a21",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "f1b0ff13713f1b26fcfd20f6f9c048ed91e54ee01d846a19e94e704b81570a21",
+    "observation": {
+      "criterion": "AC-EXPORT",
+      "status": "passed",
+      "observed": "dotnet build CarBuilder.sln 0 ошибок. Godot 4.8 Mono --export-debug Android завершил publish и подписание. aapt2 xmltree package pro.osin.games.carbuilder.app, apksigner verify v2 и v3, CarBuilder.dll 81408 байт, 19 моделей и catalog.json в APK. Код 0. При выходе редактора ошибка shutdown_adb_on_exit. Запуск на устройстве остаётся отдельной проверкой. SHA256 E30066DD57576CAC888CA5D7D2815796111CDE7A0A1175AA91069148783AA7B6.",
+      "key": "AC-EXPORT/ADD-SLN/local/export"
+    }
+  }
+}

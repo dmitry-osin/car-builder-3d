@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "ada1e5e68b088c48c5ba89e8a4ba10fd8b2319d51f6a621a7acbf13d83bf6140",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-01",
+  "time": "2026-12-16T03:25:13.194Z",
+  "author": "Codex",
+  "snapshot": "b174930ff4c7999e856ec71a92cd1e359e07df6d6b6f15204a6c8cfb959be5b6",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "b174930ff4c7999e856ec71a92cd1e359e07df6d6b6f15204a6c8cfb959be5b6",
+    "observation": {
+      "criterion": "AC-ART",
+      "status": "passed",
+      "observed": "Blender 5.3.1, Godot 4.8 Mono. Матрица и атлас сверены. Проверка готовых импортированных сцен относительно каталога нашла Frame, все узлы, объём и цвета. VERIFIED 19 models, 122 parts. Визуально проверены кадры мастерской.",
+      "key": "AC-ART/ART/local/art"
+    }
+  }
+}

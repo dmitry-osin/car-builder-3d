@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "b3f667efe38c31fa01c7a0e72e510fa6bcab2428c69ff3e64279170ac500ea7e",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-01",
+  "time": "2026-12-16T03:25:13.485Z",
+  "author": "Codex",
+  "snapshot": "b174930ff4c7999e856ec71a92cd1e359e07df6d6b6f15204a6c8cfb959be5b6",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "b174930ff4c7999e856ec71a92cd1e359e07df6d6b6f15204a6c8cfb959be5b6",
+    "observation": {
+      "criterion": "AC-GAME",
+      "status": "passed",
+      "observed": "dotnet build CarBuilder.sln 0 ошибок. Прохождение на Windows D3D12 Mobile через GUI. Проверены касание, перетаскивание, промах, смена выбора, блокировка, продолжение, повтор, настройки и страница автора. Сохранение после перезапуска сцены подтверждено.",
+      "key": "AC-GAME/GAME/local/game"
+    }
+  }
+}
