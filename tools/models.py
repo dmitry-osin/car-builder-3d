@@ -32,9 +32,10 @@ def shape(p, size, color, bevel, axis=None, sides=24):
         radius, length = size
         bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=sides,
                               radius1=radius, radius2=radius, depth=length)
+    bm.normal_update()
     if bevel:
         bmesh.ops.bevel(bm, geom=list(bm.edges)+list(bm.verts), offset=min(bevel, min(size)*.43),
-                        segments=3, affect='EDGES', clamp_overlap=True)
+                        segments=3, profile=.5, affect='EDGES', clamp_overlap=True)
     bmesh.ops.triangulate(bm, faces=list(bm.faces))
     if axis is not None:
         rot = Vector((0,0,1)).rotation_difference(xyz(axis).normalized())
@@ -123,7 +124,8 @@ def bikes(k):
             for i in range(32):
                 def rim(j):
                     return (x+(r-.09)*math.cos(j*math.pi/16),r+(r-.09)*math.sin(j*math.pi/16),0)
-                rod(rim(i),rim(i+1),.092,TIRE)
+                a,b=rim(i),rim(i+1)
+                shape((Vector(a)+Vector(b))/2,(.092,(Vector(a)-Vector(b)).length+.023),TIRE,0,Vector(a)-Vector(b),12)
             disc(x,r,0,.124,.23,ORANGE)
         else:
             tire(x,r,0,r,.36)
@@ -543,8 +545,10 @@ for k,name in [["bike","Велосипед"],["moto","Мотоцикл"],["moped
         truck=k in ('crane','tipper','garbage','medic','fire','bus')
         box(-.32 if k=='digger' else 0,.63,0,4.36 if truck else 3.24,.27,1.31 if truck else .98,NAVY)
         if k not in ('digger','roller'):
-            for x in ([-1.55,1.55] if truck else [-1.25,1.25]):
-                disc(x,.53,0,.13,1.78,METAL)
+            offset = 1.55 if truck else 1.16 if k in ('tractor','loader') else 1.34
+            for x in (-offset,offset):
+                y = .48 if truck else .55 if k=='jeep' else .42 if k in ('car','race') else .8 if k=='tractor' and x<0 else .5
+                disc(x,y,0,.13,1.78,METAL)
         if truck:
             trucks(k)
         elif k in ('tractor','loader','digger','roller'):
