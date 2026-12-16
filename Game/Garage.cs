@@ -226,12 +226,15 @@ public partial class Garage : Node
             bool last=index==list.Length-1;
             MainButton("Next",last?"В гараж":"Дальше",Green,last?Mark.Home:Mark.Next,
                 ()=>{ if(last) Show(Page.Menu); else StartLevel(index+1); });
-            var again=Key(ui,"Again",R(M-220,595,208,82),()=>StartLevel(index),Gold);
+            var again=Key(ui,"Again",R(M-(last?104:220),595,208,82),()=>StartLevel(index),Gold);
             Icon(again,Mark.Again,R(9,13,56,56));
             Text(again,"Ещё раз",R(61,0,140,82),25,"ffffff");
-            var menu=Key(ui,"Menu",R(M+12,595,208,82),Back,Blue);
-            Icon(menu,Mark.Home,R(9,13,56,56));
-            Text(menu,"В гараж",R(61,0,140,82),25,"ffffff");
+            if (!last)
+            {
+                var menu=Key(ui,"Menu",R(M+12,595,208,82),Back,Blue);
+                Icon(menu,Mark.Home,R(9,13,56,56));
+                Text(menu,"В гараж",R(61,0,140,82),25,"ffffff");
+            }
             for(int i=0;i<32;i++)
             {
                 float x=(i%2==0?1:-1)*(290+i*17%(int)(M-313));

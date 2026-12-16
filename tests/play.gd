@@ -205,6 +205,7 @@ func run():
                 await tap("Card0")
                 check(not node("Target").visible,"duplicate")
         check(node("Next") != null and saved().Done.size() == i+1, "unlock")
+        check((node("Menu") == null) == (i == levels.size()-1), "one garage action on last level")
         print("PASS ", vehicle.Id," ", count)
         if i in [0,3,6,8,10,16] or i>=18: await shot(vehicle.Id)
         if i==0:
