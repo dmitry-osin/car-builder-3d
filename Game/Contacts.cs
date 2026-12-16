@@ -38,7 +38,7 @@ public sealed class Contacts
             return;
         }
 
-        Put(page,new TextureRect { Texture=GD.Load<Texture2D>("res://Art/buttons.svg"),
+        Put(page,new TextureRect { Texture=GD.Load<Texture2D>("res://Art/splash.png"),
             ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize },R(center-55,167,110,110),"Logo");
         Text(page,"Dmitry Osin",R(center-320,279,640,56),37);
         for (int i=0;i<Links.Length;++i)

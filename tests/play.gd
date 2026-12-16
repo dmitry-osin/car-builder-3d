@@ -75,6 +75,16 @@ func restart():
     root.add_child(app)
     await process_frame
     await process_frame
+    check(app.has_node("Welcome"),"splash present")
+    if shots and not FileAccess.file_exists(SAVE):
+        await shot("welcome")
+        await create_timer(1.1).timeout
+    else:
+        var spot = center("Play")
+        pointer(spot,true)
+        pointer(spot,false)
+        await process_frame
+    check(not app.has_node("Welcome") and node("Play") != null,"splash dismissed without tapping through")
 
 func saved():
     return JSON.parse_string(FileAccess.get_file_as_string(SAVE))

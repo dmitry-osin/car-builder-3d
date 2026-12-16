@@ -9,7 +9,9 @@ func _initialize():
 func run():
     var app = load("res://Main.tscn").instantiate()
     root.add_child(app)
-    await process_frame
+    await create_timer(1.5).timeout
+    while app.has_node("Interface/UI/Previous"):
+        app.get_node("Interface/UI/Previous").pressed.emit()
     if app.get_node("Interface/UI").has_node("Level1"):
         app.get_node("Interface/UI/Level1").pressed.emit()
     app.get_node("Interface/UI/Play").pressed.emit()
@@ -51,5 +53,7 @@ func run():
                 print("FAIL safe bounds ", button.name)
                 failed = true
         print("Checked ",side," ",image.get_size()," safe ",area)
+    app.queue_free()
+    await create_timer(.6).timeout
     if not failed: print("PASS background and controls")
     quit(1 if failed else 0)

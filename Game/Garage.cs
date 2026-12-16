@@ -14,6 +14,7 @@ public partial class Garage : Node
     private Vehicle[] list = null!;
     private Profile profile = null!;
     private Contacts contacts = null!;
+    private Welcome? welcome;
     private Control ui = null!;
     private Control? target, drag;
     private Label? caption;
@@ -52,6 +53,8 @@ public partial class Garage : Node
         stage.LoadVehicle(Current);
         GetViewport().SizeChanged += Layout;
         Layout();
+        welcome = new Welcome { Finished = () => welcome = null };
+        AddChild(welcome);
     }
 
     public override void _ExitTree() => GetViewport().SizeChanged -= Layout;
@@ -313,6 +316,7 @@ public partial class Garage : Node
 
     private void Back()
     {
+        if (welcome != null) { welcome.Close(); return; }
         if(page==Page.About && contacts.Cancel()) return;
         if(page!=Page.Menu) Show(Page.Menu);
         else GetTree().Quit();
@@ -348,6 +352,13 @@ public partial class Garage : Node
 
     public override void _Input(InputEvent e)
     {
+        if (welcome != null)
+        {
+            if (e is InputEventMouseButton { Pressed:true } || e.IsActionPressed("ui_cancel"))
+                welcome.Close();
+            if (e is InputEventMouse or InputEventKey) GetViewport().SetInputAsHandled();
+            return;
+        }
         if(e.IsActionPressed("ui_cancel"))
         {
             GetViewport().SetInputAsHandled();
