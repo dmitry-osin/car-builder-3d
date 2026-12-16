@@ -58,12 +58,16 @@ public partial class Garage : Node
             area = area.Intersection(GetViewport().GetScreenTransform().AffineInverse() * safe);
             if (!area.HasArea()) area = GetViewport().GetVisibleRect();
         }
+        LayoutArea(area);
+    }
+
+    private void LayoutArea(Rect2 area)
+    {
         float scale = Mathf.Min(area.Size.Y/720,area.Size.X/960);
         root.Scale = Vector2.One * scale;
         root.Size = new Vector2(area.Size.X/scale,720);
         root.Position = area.Position + (area.Size-root.Size*scale)/2;
-        background.Size = root.Size;
-        background.QueueRedraw();
+        background.Fit(GetViewport().GetVisibleRect(),root);
         stage.Position = new Vector2(M-370,158);
         stage.Size = new Vector2(740,316);
         stage.Frame();

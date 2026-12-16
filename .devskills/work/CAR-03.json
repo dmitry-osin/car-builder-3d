@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "id": "CAR-03",
+  "goal": "Устранить серую полосу у камеры Honor и добавить музыку, заставку, иконку и активные контакты по запросу 16.12.2026. Заменяет прежнее поведение статических контактов CAR-01.",
+  "tasks": [
+    {
+      "id": "POLISH"
+    }
+  ],
+  "paths": [
+    "Game/Garage.cs",
+    "Game/Backdrop.cs",
+    "tests/edges.gd",
+    "tests/edges.gd.uid",
+    "Game/Profile.cs",
+    "Game/Music.cs",
+    "Game/Music.cs.uid",
+    "tools/music.py",
+    "Audio/menu.wav",
+    "Audio/menu.wav.import",
+    "Audio/build.wav",
+    "Audio/build.wav.import",
+    "Game/Welcome.cs",
+    "Game/Welcome.cs.uid",
+    "project.godot",
+    "tools/icons.gd",
+    "Art/launcher.png",
+    "Art/launcher.png.import",
+    "Art/foreground.png",
+    "Art/foreground.png.import",
+    "Art/background.png",
+    "Art/background.png.import",
+    "Art/mono.png",
+    "Art/mono.png.import",
+    "Art/splash.png",
+    "Art/splash.png.import",
+    "Game/Contacts.cs",
+    "Game/Contacts.cs.uid",
+    "README.md",
+    "export_presets.cfg",
+    "tests/play.gd"
+  ],
+  "criteria": [
+    {
+      "id": "EDGE",
+      "expected": "Фон заполняет экран за вырезом слева и справа, кнопки и цель остаются внутри безопасной области.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "edge",
+          "task": "POLISH",
+          "type": "manual",
+          "procedure": "Воспроизвести отступ 124 из 2560 в альбомной ориентации до исправления и проверить оба края рендером tests/edges.gd после правки."
+        }
+      ]
+    },
+    {
+      "id": "MUSIC",
+      "expected": "В гараже и раунде звучат разные зацикленные мелодии. Музыка настраивается отдельно, ноль отключает её, выбор сохраняется.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "music",
+          "task": "POLISH",
+          "type": "manual",
+          "procedure": "Проверить аудиофайлы, свойства двух проигрывателей, переходы между страницами, паузу и загрузку настроек через тесты."
+        }
+      ]
+    },
+    {
+      "id": "BRAND",
+      "expected": "Своя иконка и заставка с машинкой видны при запуске. Заставка уходит автоматически либо по нажатию.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "brand",
+          "task": "POLISH",
+          "type": "manual",
+          "procedure": "Сверить кадр запуска в Godot, завершение и пропуск заставки, ресурсы Android."
+        }
+      ]
+    },
+    {
+      "id": "LINKS",
+      "expected": "Все три контакта автора открывают нужный URI после подтверждения взрослым. Отмена оставляет в игре.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "links",
+          "task": "POLISH",
+          "type": "manual",
+          "procedure": "Проверить все цели mailto и https, отмену и подтверждение через перехват в тестовом профиле."
+        }
+      ]
+    },
+    {
+      "id": "CHECK",
+      "expected": "Сборка 19 уровней проходит, APK arm64 подписан с pro.osin.games.carbuilder.app, иконками, музыкой и игровыми ресурсами.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "check",
+          "task": "POLISH",
+          "type": "manual",
+          "procedure": "Прогнать tests/play.gd для 4:3 и 20:9, проверить APK через apksigner, aapt2 и ZIP. Проверку физического Honor учитывать отдельно."
+        }
+      ]
+    }
+  ],
+  "fileMap": [
+    {
+      "path": "Game/Garage.cs",
+      "kind": "existing",
+      "owner": "POLISH",
+      "criterion": "EDGE",
+      "dependsOn": [
+        "Game/Backdrop.cs",
+        "Game/Profile.cs",
+        "Game/Music.cs",
+        "Game/Welcome.cs",
+        "Game/Contacts.cs"
+      ]
+    },
+    {
+      "path": "Game/Backdrop.cs",
+      "kind": "existing",
+      "owner": "POLISH",
+      "criterion": "EDGE",
+      "dependsOn": []
+    },
+    {
+      "path": "tests/edges.gd",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "EDGE",
+      "dependsOn": []
+    },
+    {
+      "path": "tests/edges.gd.uid",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "EDGE",
+      "dependsOn": [
+        "tests/edges.gd"
+      ]
+    },
+    {
+      "path": "Game/Profile.cs",
+      "kind": "existing",
+      "owner": "POLISH",
+      "criterion": "MUSIC",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Music.cs",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "MUSIC",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Music.cs.uid",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "MUSIC",
+      "dependsOn": [
+        "Game/Music.cs"
+      ]
+    },
+    {
+      "path": "tools/music.py",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "MUSIC",
+      "dependsOn": []
+    },
+    {
+      "path": "Audio/menu.wav",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "MUSIC",
+      "dependsOn": [
+        "tools/music.py"
+      ]
+    },
+    {
+      "path": "Audio/menu.wav.import",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "MUSIC",
+      "dependsOn": [
+        "Audio/menu.wav"
+      ]
+    },
+    {
+      "path": "Audio/build.wav",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "MUSIC",
+      "dependsOn": [
+        "tools/music.py"
+      ]
+    },
+    {
+      "path": "Audio/build.wav.import",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "MUSIC",
+      "dependsOn": [
+        "Audio/build.wav"
+      ]
+    },
+    {
+      "path": "Game/Welcome.cs",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Welcome.cs.uid",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": [
+        "Game/Welcome.cs"
+      ]
+    },
+    {
+      "path": "project.godot",
+      "kind": "existing",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": []
+    },
+    {
+      "path": "tools/icons.gd",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": []
+    },
+    {
+      "path": "Art/launcher.png",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": [
+        "tools/icons.gd"
+      ]
+    },
+    {
+      "path": "Art/launcher.png.import",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": [
+        "Art/launcher.png"
+      ]
+    },
+    {
+      "path": "Art/foreground.png",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": [
+        "tools/icons.gd"
+      ]
+    },
+    {
+      "path": "Art/foreground.png.import",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": [
+        "Art/foreground.png"
+      ]
+    },
+    {
+      "path": "Art/background.png",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": [
+        "tools/icons.gd"
+      ]
+    },
+    {
+      "path": "Art/background.png.import",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": [
+        "Art/background.png"
+      ]
+    },
+    {
+      "path": "Art/mono.png",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": [
+        "tools/icons.gd"
+      ]
+    },
+    {
+      "path": "Art/mono.png.import",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": [
+        "Art/mono.png"
+      ]
+    },
+    {
+      "path": "Art/splash.png",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": [
+        "tools/icons.gd"
+      ]
+    },
+    {
+      "path": "Art/splash.png.import",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "BRAND",
+      "dependsOn": [
+        "Art/splash.png"
+      ]
+    },
+    {
+      "path": "Game/Contacts.cs",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "LINKS",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Contacts.cs.uid",
+      "kind": "new",
+      "owner": "POLISH",
+      "criterion": "LINKS",
+      "dependsOn": [
+        "Game/Contacts.cs"
+      ]
+    },
+    {
+      "path": "README.md",
+      "kind": "existing",
+      "owner": "POLISH",
+      "criterion": "CHECK",
+      "dependsOn": []
+    },
+    {
+      "path": "export_presets.cfg",
+      "kind": "existing",
+      "owner": "POLISH",
+      "criterion": "CHECK",
+      "dependsOn": []
+    },
+    {
+      "path": "tests/play.gd",
+      "kind": "existing",
+      "owner": "POLISH",
+      "criterion": "CHECK",
+      "dependsOn": []
+    }
+  ],
+  "feature": {
+    "user": "Ребёнок и взрослый",
+    "invariants": [
+      "Интерактивные зоны не перекрыты камерой",
+      "Сохраняется прохождение"
+    ],
+    "failure": "Нет обработчика ссылки",
+    "recovery": "Оставить адрес и показать сообщение в игре"
+  },
+  "adr": {
+    "choice": "Фон до границ viewport, интерфейс в безопасной зоне, локальные музыкальные циклы и ресурсы заставки.",
+    "alternatives": [
+      "Фиксировать 16:9",
+      "Потоковая музыка из сети"
+    ],
+    "reason": "Разные размеры вырезов, офлайн-режим игры."
+  }
+}
