@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "29ded3906492ad814848dcd1143b993146e94a8afd3cc7240e787b76c32b9acb",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-04",
+  "time": "2026-12-16T04:07:25.616Z",
+  "author": "Codex",
+  "snapshot": "04e7ca414c2ee4b48f266f04a39bf15c7b06bac261fefb15fd5993379f1082bf",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "04e7ca414c2ee4b48f266f04a39bf15c7b06bac261fefb15fd5993379f1082bf",
+    "observation": {
+      "criterion": "BEAT",
+      "status": "passed",
+      "observed": "Прослушаны отрывки новых тем, размер 4/4, по 32 такта, 96 и 112 BPM. WAV 1764000 и 1512000 отсчётов, пики 25558, перепады на стыках 23 и 25. В движке проверены режим цикла, переключение раунда, пауза, громкость.",
+      "key": "BEAT/FAMILY/local/beat"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "4340a39f343a283b2df50817738537a902cbfb083048be56e00e841277dc9517",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-04",
+  "time": "2026-12-16T04:07:25.181Z",
+  "author": "Codex",
+  "snapshot": "04e7ca414c2ee4b48f266f04a39bf15c7b06bac261fefb15fd5993379f1082bf",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "04e7ca414c2ee4b48f266f04a39bf15c7b06bac261fefb15fd5993379f1082bf",
+    "observation": {
+      "criterion": "HUD",
+      "status": "passed",
+      "observed": "На кадре D3D12 960×720 проверены 119 FPS в настройках при ограничении 120 на ПК, видимость текста посвящения и кнопок. tests/play.gd проверяет выключенный по умолчанию FPS, включение и сохранение, раунд, повторный вход, отключение, контакты и посвящение.",
+      "key": "HUD/FAMILY/local/hud"
+    }
+  }
+}

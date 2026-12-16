@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "f503369048b9e97d84d9803f37c2e3125d89d1c96d497856a9e2f22bd4f8b7da",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-04",
+  "time": "2026-12-16T04:07:26.575Z",
+  "author": "Codex",
+  "snapshot": "04e7ca414c2ee4b48f266f04a39bf15c7b06bac261fefb15fd5993379f1082bf",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "04e7ca414c2ee4b48f266f04a39bf15c7b06bac261fefb15fd5993379f1082bf",
+    "observation": {
+      "criterion": "ANDROID",
+      "status": "passed",
+      "observed": "На Windows прошли tests/play.gd 960×720 и 1600×720 по 29 уровней и 188 установок, tests/edges.gd 1280×573. APK pro.osin.games.carbuilder.app 0.3.0 arm64, подписи v2/v3, 29 сцен, 2 трека, 188 шагов, SHA256 581F08624D111A70A7D8F9E271BE9B4085A2174F62496DCF4991E841052CA86C. После экспорта сообщение shutdown_adb_on_exit, предупреждение aapt2 themed_icon. Физических устройств в adb нет.",
+      "key": "ANDROID/FAMILY/local/android"
+    }
+  }
+}

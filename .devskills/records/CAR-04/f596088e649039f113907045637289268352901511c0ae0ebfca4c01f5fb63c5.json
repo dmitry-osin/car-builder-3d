@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "f596088e649039f113907045637289268352901511c0ae0ebfca4c01f5fb63c5",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-04",
+  "time": "2026-12-16T04:07:26.074Z",
+  "author": "Codex",
+  "snapshot": "04e7ca414c2ee4b48f266f04a39bf15c7b06bac261fefb15fd5993379f1082bf",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "04e7ca414c2ee4b48f266f04a39bf15c7b06bac261fefb15fd5993379f1082bf",
+    "observation": {
+      "criterion": "FLEET",
+      "status": "passed",
+      "observed": "Blender 5.3.1 и Godot 4.8 Mono. Первые 19 записей идентичны исходным, добавлены 10 моделей и 66 шагов. VERIFIED 29 models, 188 parts. Визуально проверены все новые игрушки. Тесты после 19-й сборки перезапускают сцену и открывают самокат, после 29-й проверяют финал.",
+      "key": "FLEET/FAMILY/local/fleet"
+    }
+  }
+}
