@@ -1,0 +1,867 @@
+[
+  {
+    "Id": "bike",
+    "Name": "Велосипед",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 8,
+        "Tile": 1
+      },
+      {
+        "Id": "Saddle",
+        "Name": "Седло",
+        "Angle": -32,
+        "Tile": 2
+      },
+      {
+        "Id": "Handle",
+        "Name": "Руль",
+        "Angle": 48,
+        "Tile": 3
+      },
+      {
+        "Id": "Pedals",
+        "Name": "Педали",
+        "Angle": -12,
+        "Tile": 4
+      },
+      {
+        "Id": "Basket",
+        "Name": "Корзина",
+        "Angle": 60,
+        "Tile": 5
+      }
+    ],
+    "Tile": 0
+  },
+  {
+    "Id": "moto",
+    "Name": "Мотоцикл",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 8,
+        "Tile": 7
+      },
+      {
+        "Id": "Engine",
+        "Name": "Двигатель",
+        "Angle": 55,
+        "Tile": 8
+      },
+      {
+        "Id": "Tank",
+        "Name": "Бак",
+        "Angle": 32,
+        "Tile": 9
+      },
+      {
+        "Id": "Saddle",
+        "Name": "Сиденье",
+        "Angle": -32,
+        "Tile": 10
+      },
+      {
+        "Id": "Handle",
+        "Name": "Руль",
+        "Angle": 48,
+        "Tile": 11
+      },
+      {
+        "Id": "Lamp",
+        "Name": "Фара",
+        "Angle": 63,
+        "Tile": 12
+      },
+      {
+        "Id": "Pipe",
+        "Name": "Выхлоп",
+        "Angle": -34,
+        "Tile": 13
+      }
+    ],
+    "Tile": 6
+  },
+  {
+    "Id": "moped",
+    "Name": "Мопед",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 8,
+        "Tile": 15
+      },
+      {
+        "Id": "Cover",
+        "Name": "Обтекатель",
+        "Angle": 32,
+        "Tile": 16
+      },
+      {
+        "Id": "Saddle",
+        "Name": "Сиденье",
+        "Angle": -32,
+        "Tile": 17
+      },
+      {
+        "Id": "Handle",
+        "Name": "Руль",
+        "Angle": 48,
+        "Tile": 18
+      },
+      {
+        "Id": "Lamp",
+        "Name": "Фара",
+        "Angle": 63,
+        "Tile": 19
+      },
+      {
+        "Id": "Case",
+        "Name": "Кофр",
+        "Angle": -55,
+        "Tile": 20
+      }
+    ],
+    "Tile": 14
+  },
+  {
+    "Id": "car",
+    "Name": "Легковая машина",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 22
+      },
+      {
+        "Id": "Gear",
+        "Name": "Коробка передач",
+        "Angle": -20,
+        "Tile": 23
+      },
+      {
+        "Id": "Engine",
+        "Name": "Двигатель",
+        "Angle": 55,
+        "Tile": 24
+      },
+      {
+        "Id": "Body",
+        "Name": "Кузов",
+        "Angle": -32,
+        "Tile": 25
+      },
+      {
+        "Id": "Seats",
+        "Name": "Сиденья",
+        "Angle": -15,
+        "Tile": 26
+      },
+      {
+        "Id": "Steering",
+        "Name": "Руль",
+        "Angle": -45,
+        "Tile": 27
+      },
+      {
+        "Id": "Doors",
+        "Name": "Двери",
+        "Angle": 6,
+        "Tile": 28
+      },
+      {
+        "Id": "Glass",
+        "Name": "Лобовое стекло",
+        "Angle": 58,
+        "Tile": 29
+      },
+      {
+        "Id": "Lights",
+        "Name": "Фары",
+        "Angle": 66,
+        "Tile": 30
+      }
+    ],
+    "Tile": 21
+  },
+  {
+    "Id": "tractor",
+    "Name": "Трактор",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 32
+      },
+      {
+        "Id": "Engine",
+        "Name": "Двигатель",
+        "Angle": 55,
+        "Tile": 33
+      },
+      {
+        "Id": "Hood",
+        "Name": "Капот",
+        "Angle": 52,
+        "Tile": 34
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 35
+      },
+      {
+        "Id": "Exhaust",
+        "Name": "Выхлоп",
+        "Angle": 30,
+        "Tile": 36
+      },
+      {
+        "Id": "Beacon",
+        "Name": "Мигалка",
+        "Angle": -35,
+        "Tile": 37
+      }
+    ],
+    "Tile": 31
+  },
+  {
+    "Id": "loader",
+    "Name": "Погрузчик",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 39
+      },
+      {
+        "Id": "Body",
+        "Name": "Кузов",
+        "Angle": -45,
+        "Tile": 40
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 41
+      },
+      {
+        "Id": "Mast",
+        "Name": "Мачта",
+        "Angle": 60,
+        "Tile": 42
+      },
+      {
+        "Id": "Forks",
+        "Name": "Вилы",
+        "Angle": 24,
+        "Tile": 43
+      },
+      {
+        "Id": "Beacon",
+        "Name": "Мигалка",
+        "Angle": -35,
+        "Tile": 44
+      }
+    ],
+    "Tile": 38
+  },
+  {
+    "Id": "digger",
+    "Name": "Экскаватор",
+    "Parts": [
+      {
+        "Id": "Tracks",
+        "Name": "Гусеницы",
+        "Angle": -18,
+        "Tile": 46
+      },
+      {
+        "Id": "Body",
+        "Name": "Кузов",
+        "Angle": -45,
+        "Tile": 47
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 48
+      },
+      {
+        "Id": "Boom",
+        "Name": "Стрела",
+        "Angle": 12,
+        "Tile": 49
+      },
+      {
+        "Id": "Arm",
+        "Name": "Рукоять",
+        "Angle": -16,
+        "Tile": 50
+      },
+      {
+        "Id": "Bucket",
+        "Name": "Ковш",
+        "Angle": 42,
+        "Tile": 51
+      }
+    ],
+    "Tile": 45
+  },
+  {
+    "Id": "crane",
+    "Name": "Автокран",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 53
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 54
+      },
+      {
+        "Id": "Deck",
+        "Name": "Платформа",
+        "Angle": -56,
+        "Tile": 55
+      },
+      {
+        "Id": "Boom",
+        "Name": "Стрела",
+        "Angle": 5,
+        "Tile": 56
+      },
+      {
+        "Id": "Hook",
+        "Name": "Крюк",
+        "Angle": -18,
+        "Tile": 57
+      },
+      {
+        "Id": "Beacon",
+        "Name": "Мигалка",
+        "Angle": -35,
+        "Tile": 58
+      }
+    ],
+    "Tile": 52
+  },
+  {
+    "Id": "heli",
+    "Name": "Вертолёт",
+    "Parts": [
+      {
+        "Id": "Skids",
+        "Name": "Полозья",
+        "Angle": -25,
+        "Tile": 60
+      },
+      {
+        "Id": "Body",
+        "Name": "Корпус",
+        "Angle": 18,
+        "Tile": 61
+      },
+      {
+        "Id": "Glass",
+        "Name": "Стекло",
+        "Angle": 57,
+        "Tile": 62
+      },
+      {
+        "Id": "Tail",
+        "Name": "Хвост",
+        "Angle": -32,
+        "Tile": 63
+      },
+      {
+        "Id": "Fan",
+        "Name": "Хвостовой винт",
+        "Angle": -8,
+        "Tile": 64
+      },
+      {
+        "Id": "Rotor",
+        "Name": "Несущий винт",
+        "Angle": 43,
+        "Tile": 65
+      }
+    ],
+    "Tile": 59
+  },
+  {
+    "Id": "boat",
+    "Name": "Катер",
+    "Parts": [
+      {
+        "Id": "Hull",
+        "Name": "Корпус",
+        "Angle": -39,
+        "Tile": 67
+      },
+      {
+        "Id": "Seats",
+        "Name": "Сиденья",
+        "Angle": -12,
+        "Tile": 68
+      },
+      {
+        "Id": "Dash",
+        "Name": "Приборная панель",
+        "Angle": -50,
+        "Tile": 69
+      },
+      {
+        "Id": "Steering",
+        "Name": "Руль",
+        "Angle": -45,
+        "Tile": 70
+      },
+      {
+        "Id": "Glass",
+        "Name": "Стекло",
+        "Angle": 45,
+        "Tile": 71
+      },
+      {
+        "Id": "Engine",
+        "Name": "Мотор",
+        "Angle": -56,
+        "Tile": 72
+      },
+      {
+        "Id": "Prop",
+        "Name": "Винт",
+        "Angle": -76,
+        "Tile": 73
+      }
+    ],
+    "Tile": 66
+  },
+  {
+    "Id": "plane",
+    "Name": "Самолёт",
+    "Parts": [
+      {
+        "Id": "Gear",
+        "Name": "Шасси",
+        "Angle": -15,
+        "Tile": 75
+      },
+      {
+        "Id": "Body",
+        "Name": "Фюзеляж",
+        "Angle": 29,
+        "Tile": 76
+      },
+      {
+        "Id": "Wings",
+        "Name": "Крылья",
+        "Angle": 58,
+        "Tile": 77
+      },
+      {
+        "Id": "Tail",
+        "Name": "Хвост",
+        "Angle": -41,
+        "Tile": 78
+      },
+      {
+        "Id": "Canopy",
+        "Name": "Фонарь кабины",
+        "Angle": -12,
+        "Tile": 79
+      },
+      {
+        "Id": "Prop",
+        "Name": "Винт",
+        "Angle": 67,
+        "Tile": 80
+      }
+    ],
+    "Tile": 74
+  },
+  {
+    "Id": "roller",
+    "Name": "Каток",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": -38,
+        "Tile": 82
+      },
+      {
+        "Id": "Hood",
+        "Name": "Капот",
+        "Angle": 52,
+        "Tile": 83
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 84
+      },
+      {
+        "Id": "Fork",
+        "Name": "Вилка",
+        "Angle": 12,
+        "Tile": 85
+      },
+      {
+        "Id": "Drum",
+        "Name": "Валец",
+        "Angle": 47,
+        "Tile": 86
+      },
+      {
+        "Id": "Beacon",
+        "Name": "Мигалка",
+        "Angle": -35,
+        "Tile": 87
+      }
+    ],
+    "Tile": 81
+  },
+  {
+    "Id": "garbage",
+    "Name": "Мусоровоз",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 89
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 90
+      },
+      {
+        "Id": "Box",
+        "Name": "Кузов",
+        "Angle": -32,
+        "Tile": 91
+      },
+      {
+        "Id": "Hopper",
+        "Name": "Бункер",
+        "Angle": -65,
+        "Tile": 92
+      },
+      {
+        "Id": "Lift",
+        "Name": "Подъёмник",
+        "Angle": -43,
+        "Tile": 93
+      },
+      {
+        "Id": "Beacon",
+        "Name": "Мигалка",
+        "Angle": -35,
+        "Tile": 94
+      }
+    ],
+    "Tile": 88
+  },
+  {
+    "Id": "tipper",
+    "Name": "Самосвал",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 96
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 97
+      },
+      {
+        "Id": "Bed",
+        "Name": "Кузов",
+        "Angle": -32,
+        "Tile": 98
+      },
+      {
+        "Id": "Gate",
+        "Name": "Борт",
+        "Angle": -64,
+        "Tile": 99
+      },
+      {
+        "Id": "Lift",
+        "Name": "Гидроцилиндр",
+        "Angle": -17,
+        "Tile": 100
+      },
+      {
+        "Id": "Lights",
+        "Name": "Фары",
+        "Angle": 66,
+        "Tile": 101
+      }
+    ],
+    "Tile": 95
+  },
+  {
+    "Id": "bus",
+    "Name": "Автобус",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 103
+      },
+      {
+        "Id": "Body",
+        "Name": "Кузов",
+        "Angle": -36,
+        "Tile": 104
+      },
+      {
+        "Id": "Windows",
+        "Name": "Окна",
+        "Angle": 7,
+        "Tile": 105
+      },
+      {
+        "Id": "Doors",
+        "Name": "Двери",
+        "Angle": -10,
+        "Tile": 106
+      },
+      {
+        "Id": "Glass",
+        "Name": "Стекло",
+        "Angle": 63,
+        "Tile": 107
+      },
+      {
+        "Id": "Lights",
+        "Name": "Фары",
+        "Angle": 66,
+        "Tile": 108
+      }
+    ],
+    "Tile": 102
+  },
+  {
+    "Id": "medic",
+    "Name": "Скорая помощь",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 110
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 111
+      },
+      {
+        "Id": "Box",
+        "Name": "Кузов",
+        "Angle": -32,
+        "Tile": 112
+      },
+      {
+        "Id": "Windows",
+        "Name": "Окна",
+        "Angle": -55,
+        "Tile": 113
+      },
+      {
+        "Id": "Emblem",
+        "Name": "Эмблема",
+        "Angle": 5,
+        "Tile": 114
+      },
+      {
+        "Id": "Beacon",
+        "Name": "Мигалка",
+        "Angle": -35,
+        "Tile": 115
+      }
+    ],
+    "Tile": 109
+  },
+  {
+    "Id": "fire",
+    "Name": "Пожарная машина",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 117
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 118
+      },
+      {
+        "Id": "Box",
+        "Name": "Кузов",
+        "Angle": -32,
+        "Tile": 119
+      },
+      {
+        "Id": "Doors",
+        "Name": "Отсеки",
+        "Angle": 6,
+        "Tile": 120
+      },
+      {
+        "Id": "Ladder",
+        "Name": "Лестница",
+        "Angle": -35,
+        "Tile": 121
+      },
+      {
+        "Id": "Beacon",
+        "Name": "Мигалка",
+        "Angle": -35,
+        "Tile": 122
+      }
+    ],
+    "Tile": 116
+  },
+  {
+    "Id": "jeep",
+    "Name": "Внедорожник",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 124
+      },
+      {
+        "Id": "Body",
+        "Name": "Кузов",
+        "Angle": -32,
+        "Tile": 125
+      },
+      {
+        "Id": "Seats",
+        "Name": "Сиденья",
+        "Angle": -15,
+        "Tile": 126
+      },
+      {
+        "Id": "Steering",
+        "Name": "Руль",
+        "Angle": -45,
+        "Tile": 127
+      },
+      {
+        "Id": "Glass",
+        "Name": "Лобовое стекло",
+        "Angle": 58,
+        "Tile": 128
+      },
+      {
+        "Id": "Bars",
+        "Name": "Дуги",
+        "Angle": -25,
+        "Tile": 129
+      },
+      {
+        "Id": "Spare",
+        "Name": "Запаска",
+        "Angle": -68,
+        "Tile": 130
+      },
+      {
+        "Id": "Lights",
+        "Name": "Фары",
+        "Angle": 66,
+        "Tile": 131
+      }
+    ],
+    "Tile": 123
+  },
+  {
+    "Id": "race",
+    "Name": "Гоночная машина",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 133
+      },
+      {
+        "Id": "Engine",
+        "Name": "Двигатель",
+        "Angle": 55,
+        "Tile": 134
+      },
+      {
+        "Id": "Body",
+        "Name": "Кузов",
+        "Angle": -32,
+        "Tile": 135
+      },
+      {
+        "Id": "Seats",
+        "Name": "Сиденье",
+        "Angle": -15,
+        "Tile": 136
+      },
+      {
+        "Id": "Steering",
+        "Name": "Руль",
+        "Angle": -45,
+        "Tile": 137
+      },
+      {
+        "Id": "Spoilers",
+        "Name": "Антикрылья",
+        "Angle": -60,
+        "Tile": 138
+      },
+      {
+        "Id": "Roll",
+        "Name": "Дуга",
+        "Angle": -28,
+        "Tile": 139
+      },
+      {
+        "Id": "Badge",
+        "Name": "Номер",
+        "Angle": 20,
+        "Tile": 140
+      }
+    ],
+    "Tile": 132
+  }
+]
