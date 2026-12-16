@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "id": "CAR-04",
+  "goal": "Моя мастерская 0.3.0. Добавить 10 уровней после 19 из CAR-01, FPS и посвящение Милане. Заменить обе темы CAR-03 на ритмичные.",
+  "tasks": [
+    {
+      "id": "FAMILY"
+    }
+  ],
+  "paths": [
+    "Game/Garage.cs",
+    "Game/Profile.cs",
+    "Game/Contacts.cs",
+    "tests/play.gd",
+    "tools/music.py",
+    "Audio/menu.wav",
+    "Audio/build.wav",
+    "tools/models.py",
+    "Game/Widgets.cs",
+    "Art/catalog.json",
+    "Art/extra.png",
+    "Art/extra.png.import",
+    "Art/scooter.glb",
+    "Art/scooter.glb.import",
+    "Art/mixer.glb",
+    "Art/mixer.glb.import",
+    "Art/vacuum.glb",
+    "Art/vacuum.glb.import",
+    "Art/dozer.glb",
+    "Art/dozer.glb.import",
+    "Art/train.glb",
+    "Art/train.glb.import",
+    "Art/scraper.glb",
+    "Art/scraper.glb.import",
+    "Art/combine.glb",
+    "Art/combine.glb.import",
+    "Art/sub.glb",
+    "Art/sub.glb.import",
+    "Art/rover.glb",
+    "Art/rover.glb.import",
+    "Art/rocket.glb",
+    "Art/rocket.glb.import",
+    "README.md",
+    "export_presets.cfg"
+  ],
+  "criteria": [
+    {
+      "id": "HUD",
+      "expected": "Счётчик FPS выключен по умолчанию, включается и выключается в настройках, сохраняет выбор после перезапуска и показывает фактическую частоту Godot. На странице автора видно посвящение дочери Милане и три работающие ссылки.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "hud",
+          "task": "FAMILY",
+          "type": "manual",
+          "procedure": "В tests/play.gd запустить чистую игру, проверить страницу автора, ссылки и тексты, переключить FPS, проверить в раунде, после повторного запуска и выключения."
+        }
+      ]
+    },
+    {
+      "id": "BEAT",
+      "expected": "В меню и раунде звучат разные оригинальные циклы в размере 4/4. Ровный пульс, повторяющиеся фразы по 4 или 8 тактов, постоянный темп внутри трека.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "beat",
+          "task": "FAMILY",
+          "type": "manual",
+          "procedure": "Проверить структуру и стыки WAV, прослушать отрывки, подтвердить переключение и громкость в игре."
+        }
+      ]
+    },
+    {
+      "id": "FLEET",
+      "expected": "После первых 19 уровней открываются самокат, бетономешалка, робот-пылесос, бульдозер, паровоз, скрепер, комбайн, подводная лодка, луноход и ракета. Прежние ID и прогресс сохранены. У каждого есть собственный набор деталей и карточки.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "fleet",
+          "task": "FAMILY",
+          "type": "manual",
+          "procedure": "Сравнить первые 19 машин с исходным каталогом. Проверить открытие 20-й для прежнего профиля. Событиями GUI собрать все 29 игрушек и проверить последнюю. Осмотреть новые модели."
+        }
+      ]
+    },
+    {
+      "id": "ANDROID",
+      "expected": "APK версии 0.3.0 arm64 имеет ID pro.osin.games.carbuilder.app, подпись, обновлённый каталог, оба музыкальных цикла и 29 сцен.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "android",
+          "task": "FAMILY",
+          "type": "manual",
+          "procedure": "Пройти игру при 960×720 и 1600×720, проверить границы экрана. Собрать APK, проверить manifest, подпись и ресурсы. Игру на телефоне оценивать отдельно."
+        }
+      ]
+    }
+  ],
+  "fileMap": [
+    {
+      "path": "Game/Garage.cs",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "HUD",
+      "dependsOn": [
+        "Game/Profile.cs",
+        "Game/Contacts.cs",
+        "Game/Widgets.cs"
+      ]
+    },
+    {
+      "path": "Game/Profile.cs",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "HUD",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Contacts.cs",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "HUD",
+      "dependsOn": []
+    },
+    {
+      "path": "tests/play.gd",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "HUD",
+      "dependsOn": []
+    },
+    {
+      "path": "tools/music.py",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "BEAT",
+      "dependsOn": []
+    },
+    {
+      "path": "Audio/menu.wav",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "BEAT",
+      "dependsOn": [
+        "tools/music.py"
+      ]
+    },
+    {
+      "path": "Audio/build.wav",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "BEAT",
+      "dependsOn": [
+        "tools/music.py"
+      ]
+    },
+    {
+      "path": "tools/models.py",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Widgets.cs",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": []
+    },
+    {
+      "path": "Art/catalog.json",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/extra.png",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/extra.png.import",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "Art/extra.png"
+      ]
+    },
+    {
+      "path": "Art/scooter.glb",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/scooter.glb.import",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "Art/scooter.glb"
+      ]
+    },
+    {
+      "path": "Art/mixer.glb",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/mixer.glb.import",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "Art/mixer.glb"
+      ]
+    },
+    {
+      "path": "Art/vacuum.glb",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/vacuum.glb.import",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "Art/vacuum.glb"
+      ]
+    },
+    {
+      "path": "Art/dozer.glb",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/dozer.glb.import",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "Art/dozer.glb"
+      ]
+    },
+    {
+      "path": "Art/train.glb",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/train.glb.import",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "Art/train.glb"
+      ]
+    },
+    {
+      "path": "Art/scraper.glb",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/scraper.glb.import",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "Art/scraper.glb"
+      ]
+    },
+    {
+      "path": "Art/combine.glb",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/combine.glb.import",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "Art/combine.glb"
+      ]
+    },
+    {
+      "path": "Art/sub.glb",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/sub.glb.import",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "Art/sub.glb"
+      ]
+    },
+    {
+      "path": "Art/rover.glb",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/rover.glb.import",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "Art/rover.glb"
+      ]
+    },
+    {
+      "path": "Art/rocket.glb",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/rocket.glb.import",
+      "kind": "new",
+      "owner": "FAMILY",
+      "criterion": "FLEET",
+      "dependsOn": [
+        "Art/rocket.glb"
+      ]
+    },
+    {
+      "path": "README.md",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "ANDROID",
+      "dependsOn": []
+    },
+    {
+      "path": "export_presets.cfg",
+      "kind": "existing",
+      "owner": "FAMILY",
+      "criterion": "ANDROID",
+      "dependsOn": []
+    }
+  ],
+  "feature": {
+    "user": "Ребёнок 3–6 лет и взрослый",
+    "invariants": [
+      "Пройденные уровни сохраняются",
+      "Показ FPS необязателен"
+    ],
+    "failure": "Профиль без настройки FPS",
+    "recovery": "Загрузить с выключенным индикатором"
+  },
+  "adr": {
+    "choice": "Сохранить старые ID, добавить новые машины в конец и выпустить второй атлас.",
+    "alternatives": [
+      "Перемешать уровни",
+      "Пересобрать все исходные GLB"
+    ],
+    "reason": "Продолжение игры после обновления с прежними достижениями и без изменений старых моделей."
+  }
+}

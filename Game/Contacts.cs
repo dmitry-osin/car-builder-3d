@@ -39,12 +39,16 @@ public sealed class Contacts
         }
 
         Put(page,new TextureRect { Texture=GD.Load<Texture2D>("res://Art/splash.png"),
-            ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize },R(center-55,167,110,110),"Logo");
-        Text(page,"Dmitry Osin",R(center-320,279,640,56),37);
+            ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize },R(center-200,151,94,94),"Logo");
+        Text(page,"Dmitry Osin",R(center-112,163,318,64),39);
+        Text(page,"Я создал эту игру для своей дочки Миланы,\n"+
+            "чтобы вместе собирать машинки, смеяться\n"+
+            "и придумывать, куда мы поедем в этот раз.",
+            R(center-350,233,700,110),24,Ink,"Dedication");
         for (int i=0;i<Links.Length;++i)
         {
             var link=Links[i];
-            var key=Key(page,link.Id,R(center-246,346+88*i,492,72),()=>
+            var key=Key(page,link.Id,R(center-246,359+92*i,492,72),()=>
             {
                 choice=link;
                 render();

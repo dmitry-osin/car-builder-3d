@@ -18,6 +18,8 @@ public partial class Garage : Node
     private Control ui = null!;
     private Control? target, drag;
     private Label? caption;
+    private Label? fps;
+    private double fpsDelay;
     private Assembly? game;
     private Page page;
     private Gesture gesture;
@@ -141,6 +143,13 @@ public partial class Garage : Node
         if (page is Page.Settings or Page.About) Information();
         else if (page == Page.Menu) Menu();
         else Workshop();
+        fps=null;
+        if (profile.ShowFps)
+        {
+            Plate(ui,R(110,23,116,40),"153e64",15);
+            fps=Text(ui,"",R(110,23,116,40),20,"d5fff2","Fps");
+            RefreshFps();
+        }
         if (profile.Warning)
         {
             Plate(ui,R(M-212,110,424,44),"fff0b0");
@@ -280,7 +289,7 @@ public partial class Garage : Node
     {
         Key(ui,"Back",R(20,7,72,72),Back,Blue,Mark.Left);
         Title(page==Page.About?"Об авторе":"Настройки");
-        Plate(ui,R(M-375,153,750,476),"fffef4",42,10);
+        Plate(ui,R(M-375,139,750,522),"fffef4",42,10);
         if(page==Page.About)
         {
             contacts.Draw(ui,M);
@@ -288,7 +297,7 @@ public partial class Garage : Node
         }
         void Row(string id,string label,int row,int value,int step,int min,int max,Action<int> change)
         {
-            float y=185+row*110;
+            float y=165+row*97;
             Text(ui,label,R(M-355,y,348,74),26);
             void Adjust(int d)
             {
@@ -305,13 +314,21 @@ public partial class Garage : Node
         Row("Volume","Звуки игры",0,profile.Volume,10,0,100,v=>profile.Volume=v);
         Row("Music","Музыка",1,profile.MusicVolume,10,0,100,v=>profile.MusicVolume=v);
         Row("Speed","Скорость поворота",2,profile.Speed,25,50,150,v=>profile.Speed=v);
-        Text(ui,"Качество графики",R(M-355,515,348,74),26);
-        var quality=Key(ui,"Quality",R(M+15,515,314,74),()=>
+        Text(ui,"Качество графики",R(M-355,456,348,74),26);
+        var quality=Key(ui,"Quality",R(M+15,456,314,74),()=>
         {
             profile.High=!profile.High;
             profile.Save(); stage.Quality(profile.High); Render();
         },Green);
         Text(quality,profile.High?"Высокое":"Экономное",R(0,0,314,74),26,"ffffff");
+        Text(ui,"Счётчик FPS",R(M-355,553,348,74),26);
+        var toggle=Key(ui,"ToggleFps",R(M+15,553,314,74),()=>
+        {
+            profile.ShowFps=!profile.ShowFps;
+            profile.Save();
+            Render();
+        },profile.ShowFps ? Green : "526e8c");
+        Text(toggle,profile.ShowFps?"Включён":"Выключен",R(0,0,314,74),26,"ffffff");
     }
 
     private void Back()
@@ -342,8 +359,16 @@ public partial class Garage : Node
         drag=null;
     }
 
+    private void RefreshFps()
+    {
+        double value=Engine.GetFramesPerSecond();
+        fps!.Text=value>0 ? $"{value:0} FPS" : "— FPS";
+        fpsDelay=.5;
+    }
+
     public override void _Process(double delta)
     {
+        if (fps!=null && (fpsDelay-=delta)<=0) RefreshFps();
         if (page!=Page.Build || game?.Selected is not Part part || target==null) return;
         target.Position=stage.Locate(part)-target.Size/2;
         target.PivotOffset=target.Size/2;

@@ -8,6 +8,7 @@ public sealed class Profile
     public int MusicVolume { get; set; } = 40;
     public int Speed { get; set; } = 100;
     public bool High { get; set; } = true;
+    public bool ShowFps { get; set; }
     public HashSet<string> Done { get; set; } = [];
     public Dictionary<string,HashSet<string>> Work { get; set; } = [];
     [JsonIgnore] public bool Warning { get; private set; }

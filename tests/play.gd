@@ -91,6 +91,7 @@ func saved():
 
 func run():
     await restart()
+    check(node("Fps") == null,"FPS hidden by default")
     var menu = app.get_node("Music/Menu")
     var music = app.get_node("Music/Build")
     check(menu.playing and not music.playing, "menu music")
@@ -110,6 +111,7 @@ func run():
     check(node("Play") != null and node("Card0") == null,"locked level")
     await tap("About")
     check(node("Title").text == "Об авторе","author page")
+    check(node("Dedication").text.contains("Миланы"),"dedication")
     await shot("about")
     await tap("GitHub")
     await tap("CancelLink")
@@ -124,6 +126,8 @@ func run():
         check(app.get_meta("preview_uri","") == destinations[link],"URI "+link)
     await tap("Back")
     await tap("Settings")
+    await tap("ToggleFps")
+    check(saved().ShowFps and node("Fps").text.ends_with(" FPS"),"enable FPS")
     await shot("settings")
     await tap("VolumeDown")
     for press in 4: await tap("MusicDown")
@@ -138,6 +142,7 @@ func run():
     await tap("Play")
     await tap("Card0")
     await create_timer(.48).timeout
+    check(node("Fps") != null,"FPS in workshop")
     check(music.playing and not menu.playing and music.volume_linear > 0,"round music")
     await shot("hint")
     var miss = Vector2(135,270)
@@ -182,6 +187,11 @@ func run():
             if i==0 and j==0:
                 await restart()
                 await create_timer(.25).timeout
+                check(node("Fps") != null and saved().ShowFps,"FPS reload")
+                await tap("Settings")
+                await tap("ToggleFps")
+                check(node("Fps") == null and not saved().ShowFps,"disable FPS")
+                await tap("Back")
                 check(is_equal_approx(app.get_node("Music/Menu").volume_linear,.045),"music reload")
                 await tap("Play")
                 check(node("Progress").text == "1 / 5","restore")
