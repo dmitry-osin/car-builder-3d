@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "CAR-02",
+  "goal": "Устранить отсутствие CarBuilder.sln при экспорте проекта CAR-01 в Android, проверить pro.osin.games.carbuilder.app",
+  "paths": [
+    "CarBuilder.sln"
+  ],
+  "criteria": [
+    {
+      "id": "AC-EXPORT",
+      "expected": "Экспорт Android включает сборку CarBuilder и не сообщает об отсутствии решения. APK подписан и имеет имя pro.osin.games.carbuilder.app.",
+      "checks": [
+        {
+          "type": "manual",
+          "profile": "local",
+          "check": "export",
+          "procedure": "Выполнить --export-debug Android, проверить журнал, файлы APK, apksigner verify и package через aapt.",
+          "task": "ADD-SLN"
+        }
+      ]
+    }
+  ],
+  "fileMap": [
+    {
+      "path": "CarBuilder.sln",
+      "kind": "new",
+      "owner": "ADD-SLN",
+      "dependsOn": [
+        "CarBuilder.csproj"
+      ],
+      "criterion": "AC-EXPORT"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ADD-SLN"
+    }
+  ]
+}
