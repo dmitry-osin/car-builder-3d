@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "projectId": "car-builder-3d",
+  "root": ".",
+  "excludeDirs": [
+    ".godot",
+    "android",
+    "build"
+  ],
+  "profiles": [
+    {
+      "inputs": [
+        "project.godot",
+        "docs/SPEC.md"
+      ],
+      "id": "local",
+      "cwd": "."
+    }
+  ]
+}

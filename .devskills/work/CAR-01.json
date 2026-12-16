@@ -1,0 +1,758 @@
+{
+  "schemaVersion": 1,
+  "id": "CAR-01",
+  "goal": "Моя мастерская для детей 3–6 лет, от велосипеда до гоночной машины на Godot .NET",
+  "source": {
+    "path": "docs/SPEC.md",
+    "section": "CAR-01"
+  },
+  "feature": {
+    "user": "Ребёнок 3–6 лет",
+    "invariants": [
+      "Один шаг на комплект",
+      "Открытие по порядку",
+      "Повтор сохраняет успех"
+    ],
+    "failure": "Промах или отмена жеста",
+    "recovery": "Выбор сохраняется, касание можно повторить"
+  },
+  "adr": {
+    "choice": "Сгенерированные Blender GLB и атлас, одна сцена на C# с моделью состояния",
+    "alternatives": [
+      "19 независимых игровых сцен",
+      "Генерация всей геометрии при запуске"
+    ],
+    "reason": "Единые правила ввода и малые затраты на подготовку уровня в мобильной игре"
+  },
+  "paths": [
+    "tools/models.py",
+    "tools/.gdignore",
+    "Art/cards.png",
+    "Art/cards.png.import",
+    "Art/catalog.json",
+    "Art/bike.glb",
+    "Art/bike.glb.import",
+    "Art/moto.glb",
+    "Art/moto.glb.import",
+    "Art/moped.glb",
+    "Art/moped.glb.import",
+    "Art/car.glb",
+    "Art/car.glb.import",
+    "Art/tractor.glb",
+    "Art/tractor.glb.import",
+    "Art/loader.glb",
+    "Art/loader.glb.import",
+    "Art/digger.glb",
+    "Art/digger.glb.import",
+    "Art/crane.glb",
+    "Art/crane.glb.import",
+    "Art/heli.glb",
+    "Art/heli.glb.import",
+    "Art/boat.glb",
+    "Art/boat.glb.import",
+    "Art/plane.glb",
+    "Art/plane.glb.import",
+    "Art/roller.glb",
+    "Art/roller.glb.import",
+    "Art/garbage.glb",
+    "Art/garbage.glb.import",
+    "Art/tipper.glb",
+    "Art/tipper.glb.import",
+    "Art/bus.glb",
+    "Art/bus.glb.import",
+    "Art/medic.glb",
+    "Art/medic.glb.import",
+    "Art/fire.glb",
+    "Art/fire.glb.import",
+    "Art/jeep.glb",
+    "Art/jeep.glb.import",
+    "Art/race.glb",
+    "Art/race.glb.import",
+    "project.godot",
+    "CarBuilder.csproj",
+    "Main.tscn",
+    "export_presets.cfg",
+    ".gitignore",
+    "Game/Garage.cs",
+    "Game/Garage.cs.uid",
+    "Game/Assembly.cs",
+    "Game/Assembly.cs.uid",
+    "Game/Profile.cs",
+    "Game/Profile.cs.uid",
+    "Game/Stage.cs",
+    "Game/Stage.cs.uid",
+    "Game/Widgets.cs",
+    "Game/Widgets.cs.uid",
+    "Game/Sound.cs",
+    "Game/Sound.cs.uid",
+    "Game/Backdrop.cs",
+    "Game/Backdrop.cs.uid",
+    "Art/buttons.svg",
+    "Art/buttons.svg.import",
+    "tests/play.gd",
+    "tests/play.gd.uid",
+    "README.md"
+  ],
+  "tasks": [
+    {
+      "id": "ART",
+      "dependsOn": []
+    },
+    {
+      "id": "GAME",
+      "dependsOn": [
+        "ART"
+      ]
+    },
+    {
+      "id": "TEST",
+      "dependsOn": [
+        "GAME"
+      ]
+    },
+    {
+      "id": "DEVICE",
+      "dependsOn": [
+        "TEST"
+      ],
+      "kind": "verification"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "AC-ART",
+      "expected": "19 разных GLB с рамой и деталями из таблицы, миниатюры соответствуют моделям.",
+      "checks": [
+        {
+          "task": "ART",
+          "type": "manual",
+          "profile": "local",
+          "check": "art",
+          "procedure": "Сверить атлас с ТЗ и результаты импорта всех 19 сцен, сопоставить узлы с каталогом."
+        }
+      ]
+    },
+    {
+      "id": "AC-GAME",
+      "expected": "Сборка C# запускается, касание и перенос устанавливают деталь, промах сохраняет выбор. Только завершение открывает следующий уровень. Доступны настройки, автор и повтор.",
+      "checks": [
+        {
+          "task": "GAME",
+          "type": "manual",
+          "profile": "local",
+          "check": "game",
+          "procedure": "Собрать dotnet build, запустить сцену. Проверить игровую последовательность по ТЗ, открытие уровней, настройки и сведения об авторе."
+        }
+      ]
+    },
+    {
+      "id": "AC-TEST",
+      "expected": "Все 19 уровней проходимы событиями GUI. Повторный запуск восстанавливает прогресс. Макет помещается при 4:3 и 20:9.",
+      "checks": [
+        {
+          "task": "TEST",
+          "type": "manual",
+          "profile": "local",
+          "check": "test",
+          "procedure": "Запустить tests/play.gd с изолированным профилем при 960×720 и 1600×720. Проверить отсутствие ошибок и прохождение всей коллекции."
+        }
+      ]
+    },
+    {
+      "id": "AC-DEVICE",
+      "expected": "Отладочный APK arm64 работает на телефоне и планшете по разделу ANDROID ТЗ.",
+      "checks": [
+        {
+          "task": "DEVICE",
+          "type": "manual",
+          "profile": "local",
+          "check": "device",
+          "procedure": "На телефоне и планшете Android установить APK, собрать велосипед, свернуть и вернуть игру, проверить жесты, звук, безопасные поля, сохранение и минутную частоту кадров по ТЗ."
+        }
+      ]
+    }
+  ],
+  "fileMap": [
+    {
+      "path": "tools/models.py",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": []
+    },
+    {
+      "path": "tools/.gdignore",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": []
+    },
+    {
+      "path": "Art/cards.png",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/cards.png.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/cards.png"
+      ]
+    },
+    {
+      "path": "Art/catalog.json",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/bike.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/bike.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/bike.glb"
+      ]
+    },
+    {
+      "path": "Art/moto.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/moto.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/moto.glb"
+      ]
+    },
+    {
+      "path": "Art/moped.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/moped.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/moped.glb"
+      ]
+    },
+    {
+      "path": "Art/car.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/car.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/car.glb"
+      ]
+    },
+    {
+      "path": "Art/tractor.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/tractor.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/tractor.glb"
+      ]
+    },
+    {
+      "path": "Art/loader.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/loader.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/loader.glb"
+      ]
+    },
+    {
+      "path": "Art/digger.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/digger.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/digger.glb"
+      ]
+    },
+    {
+      "path": "Art/crane.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/crane.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/crane.glb"
+      ]
+    },
+    {
+      "path": "Art/heli.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/heli.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/heli.glb"
+      ]
+    },
+    {
+      "path": "Art/boat.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/boat.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/boat.glb"
+      ]
+    },
+    {
+      "path": "Art/plane.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/plane.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/plane.glb"
+      ]
+    },
+    {
+      "path": "Art/roller.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/roller.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/roller.glb"
+      ]
+    },
+    {
+      "path": "Art/garbage.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/garbage.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/garbage.glb"
+      ]
+    },
+    {
+      "path": "Art/tipper.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/tipper.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/tipper.glb"
+      ]
+    },
+    {
+      "path": "Art/bus.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/bus.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/bus.glb"
+      ]
+    },
+    {
+      "path": "Art/medic.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/medic.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/medic.glb"
+      ]
+    },
+    {
+      "path": "Art/fire.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/fire.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/fire.glb"
+      ]
+    },
+    {
+      "path": "Art/jeep.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/jeep.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/jeep.glb"
+      ]
+    },
+    {
+      "path": "Art/race.glb",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "tools/models.py"
+      ]
+    },
+    {
+      "path": "Art/race.glb.import",
+      "kind": "new",
+      "owner": "ART",
+      "criterion": "AC-ART",
+      "dependsOn": [
+        "Art/race.glb"
+      ]
+    },
+    {
+      "path": "project.godot",
+      "kind": "existing",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": []
+    },
+    {
+      "path": "CarBuilder.csproj",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": []
+    },
+    {
+      "path": "Main.tscn",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": [
+        "Game/Garage.cs"
+      ]
+    },
+    {
+      "path": "export_presets.cfg",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": []
+    },
+    {
+      "path": ".gitignore",
+      "kind": "existing",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Garage.cs",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": [
+        "Art/catalog.json",
+        "Game/Assembly.cs",
+        "Game/Profile.cs",
+        "Game/Stage.cs",
+        "Game/Widgets.cs",
+        "Game/Sound.cs",
+        "Game/Backdrop.cs"
+      ]
+    },
+    {
+      "path": "Game/Garage.cs.uid",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": [
+        "Game/Garage.cs"
+      ]
+    },
+    {
+      "path": "Game/Assembly.cs",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Assembly.cs.uid",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": [
+        "Game/Assembly.cs"
+      ]
+    },
+    {
+      "path": "Game/Profile.cs",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Profile.cs.uid",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": [
+        "Game/Profile.cs"
+      ]
+    },
+    {
+      "path": "Game/Stage.cs",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Stage.cs.uid",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": [
+        "Game/Stage.cs"
+      ]
+    },
+    {
+      "path": "Game/Widgets.cs",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Widgets.cs.uid",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": [
+        "Game/Widgets.cs"
+      ]
+    },
+    {
+      "path": "Game/Sound.cs",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Sound.cs.uid",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": [
+        "Game/Sound.cs"
+      ]
+    },
+    {
+      "path": "Game/Backdrop.cs",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Backdrop.cs.uid",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": [
+        "Game/Backdrop.cs"
+      ]
+    },
+    {
+      "path": "Art/buttons.svg",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": []
+    },
+    {
+      "path": "Art/buttons.svg.import",
+      "kind": "new",
+      "owner": "GAME",
+      "criterion": "AC-GAME",
+      "dependsOn": [
+        "Art/buttons.svg"
+      ]
+    },
+    {
+      "path": "tests/play.gd",
+      "kind": "new",
+      "owner": "TEST",
+      "criterion": "AC-TEST",
+      "dependsOn": [
+        "Main.tscn"
+      ]
+    },
+    {
+      "path": "tests/play.gd.uid",
+      "kind": "new",
+      "owner": "TEST",
+      "criterion": "AC-TEST",
+      "dependsOn": [
+        "tests/play.gd"
+      ]
+    },
+    {
+      "path": "README.md",
+      "kind": "new",
+      "owner": "TEST",
+      "criterion": "AC-TEST",
+      "dependsOn": []
+    }
+  ]
+}
