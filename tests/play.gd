@@ -89,8 +89,22 @@ func restart():
 func saved():
     return JSON.parse_string(FileAccess.get_file_as_string(SAVE))
 
+func speaking(label):
+    var voice = app.get_node("Voice")
+    return voice.playing and voice.stream.resource_path == "res://Audio/ru/"+label+".wav"
+
+func wait_for_praise(label):
+    var deadline = Time.get_ticks_msec() + 4500
+    while not speaking(label) and Time.get_ticks_msec() < deadline:
+        await process_frame
+    check(speaking(label),"praise "+label)
+
 func run():
     await restart()
+    var voice = app.get_node("Voice")
+    check(not voice.playing and voice.bus=="Voice" and is_equal_approx(voice.volume_linear,.8),"voice default")
+    for line in ["Молодец!", "Отличная работа!", "Как здорово получилось!", "Всё готово! Так держать!", "Прекрасно!", "Ура! Вся коллекция собрана!"]:
+        check(load("res://Audio/ru/"+line+".wav").get_length()>.3,"praise clip "+line)
     check(node("Fps") == null,"FPS hidden by default")
     check(levels.size()==29 and levels[18].Id=="race" and levels[19].Id=="scooter","catalog order")
     var menu = app.get_node("Music/Menu")
@@ -108,9 +122,12 @@ func run():
     check(root.get_visible_rect().size.y == 720,"viewport height")
     await shot("menu")
     await tap("Level1")
+    check(speaking(levels[1].Name),"browse locked vehicle")
     await tap("Play")
+    check(speaking(levels[0].Name),"back to available vehicle")
     check(node("Play") != null and node("Card0") == null,"locked level")
     await tap("About")
+    check(not voice.playing,"cancel on exit")
     check(node("Title").text == "Об авторе","author page")
     check(node("Dedication").text.contains("Миланы"),"dedication")
     await shot("about")
@@ -130,6 +147,17 @@ func run():
     await tap("ToggleFps")
     check(saved().ShowFps and node("Fps").text.ends_with(" FPS"),"enable FPS")
     await shot("settings")
+    for press in 8: await tap("VoiceDown")
+    check(not voice.playing and saved().VoiceVolume==0 and menu.playing,"mute just the voice")
+    await tap("Back")
+    await tap("Play")
+    await tap("Card0")
+    check(not voice.playing,"silent selection")
+    await tap("Home")
+    await tap("Settings")
+    for press in 7: await tap("VoiceUp")
+    check(speaking(levels[0].Name) and is_equal_approx(voice.volume_linear,.7),"preview")
+    check(saved().Volume==65 and saved().MusicVolume==40,"independent controls")
     await tap("VolumeDown")
     for press in 4: await tap("MusicDown")
     check(saved().MusicVolume == 0 and not menu.playing and not music.playing,"music off")
@@ -151,8 +179,10 @@ func run():
     move(miss,miss+Vector2(70,0))
     pointer(miss+Vector2(70,0),false)
     await tap("Card1")
+    check(speaking(levels[0].Parts[1].Name),"select another part")
     var finger = center("Card0")
     pointer(finger,true)
+    check(speaking(levels[0].Parts[0].Name),"replace previous voice")
     move(finger,miss)
     pointer(miss,false)
     check(node("Progress").text == "0 / 5" and node("Target").visible,"miss")
@@ -161,12 +191,20 @@ func run():
     app.notification(MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT)
     pointer(center("Target"),false)
     app.notification(MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN)
+    check(not voice.playing,"discard interrupted speech")
     check(node("Progress").text == "0 / 5","interruption")
+    await tap("Home")
+    await tap("Level0")
+    check(speaking(levels[0].Name),"reselect vehicle")
+    await voice.finished
+    await tap("Play")
+    check(not voice.playing,"no duplicate when starting selected vehicle")
     await tap("Home")
     await tap("Play")
     var steps = 0
     for i in levels.size():
         var vehicle = levels[i]
+        check(speaking(vehicle.Name),"start "+vehicle.Name)
         check(node("Title").text==vehicle.Name, "order "+vehicle.Id)
         var count = vehicle.Parts.size()
         for j in count:
@@ -178,12 +216,14 @@ func run():
             check(Rect2(Vector2.ZERO,thumb.atlas.get_size()).encloses(thumb.region),"tile "+vehicle.Id)
             if j%2==0:
                 await tap(card)
+                check(speaking(vehicle.Parts[j].Name),"tap "+vehicle.Parts[j].Name)
                 check(node("Hint").text==vehicle.Parts[j].Name,"part name")
                 await tap("Target")
             else:
                 var a = center(card)
                 pointer(a,true)
                 await process_frame
+                check(speaking(vehicle.Parts[j].Name),"drag "+vehicle.Parts[j].Name)
                 var b = center("Target")
                 move(a,b)
                 pointer(b,false)
@@ -193,6 +233,7 @@ func run():
             steps += 1
             if i==0 and j==0:
                 await restart()
+                check(is_equal_approx(app.get_node("Voice").volume_linear,.7),"voice reload")
                 await create_timer(.25).timeout
                 check(node("Fps") != null and saved().ShowFps,"FPS reload")
                 await tap("Settings")
@@ -205,6 +246,9 @@ func run():
                 await tap("Card0")
                 check(not node("Target").visible,"duplicate")
         check(node("Next") != null and saved().Done.size() == i+1, "unlock")
+        if i==0 or i==levels.size()-1:
+            check(speaking(vehicle.Parts[-1].Name),"last part before praise")
+            await wait_for_praise("Молодец!" if i==0 else "Ура! Вся коллекция собрана!")
         check((node("Menu") == null) == (i == levels.size()-1), "one garage action on last level")
         print("PASS ", vehicle.Id," ", count)
         if i in [0,3,6,8,10,16] or i>=18: await shot(vehicle.Id)
@@ -222,6 +266,12 @@ func run():
     await restart()
     check(node("Name").text.contains(levels[-1].Name) and saved().Done.size()==levels.size(),"final menu")
     check(steps==188,"total parts")
+    var old = FileAccess.open(SAVE,FileAccess.WRITE)
+    old.store_string(JSON.stringify({"Version":1,"Volume":0,"MusicVolume":0}))
+    old.close()
+    await restart()
+    await tap("Play")
+    check(not app.get_node("Voice").playing,"legacy silent profile")
     if failed: return
     print("PASS all %d levels, %d placements, both gestures, cancel, restart, replay, settings" % [levels.size(),steps])
     app.queue_free()

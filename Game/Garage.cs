@@ -10,6 +10,7 @@ public partial class Garage : Node
     private readonly Stage stage = new();
     private readonly Sound sound = new();
     private readonly Music music = new() { Name="Music" };
+    private readonly Voice voice = new() { Name="Voice" };
     private readonly Dictionary<Control,Part> cards = [];
     private Vehicle[] list = null!;
     private Profile profile = null!;
@@ -45,6 +46,8 @@ public partial class Garage : Node
         sound.Bus = "Effects";
         AddChild(sound);
         AddChild(music);
+        AddChild(voice);
+        voice.SetLevel(profile.VoiceVolume);
         music.SetTheme(false,profile.MusicVolume);
         AddChild(root);
         root.AddChild(background);
@@ -99,6 +102,7 @@ public partial class Garage : Node
     {
         CancelGesture();
         page = next;
+        if (page is Page.Menu or Page.Settings or Page.About) voice.Cancel();
         music.SetTheme(page is Page.Build or Page.Finish,profile.MusicVolume);
         first = 0;
         if (page == Page.Menu)
@@ -123,6 +127,7 @@ public partial class Garage : Node
         index = i;
         stage.LoadVehicle(Current);
         Show(Page.Menu);
+        voice.Say(Current.Name);
     }
 
     private void StartLevel(int i)
@@ -130,6 +135,7 @@ public partial class Garage : Node
         if (i > profile.Available(list) || i >= list.Length) return;
         if (index != i) { index = i; stage.LoadVehicle(Current); }
         Show(Page.Build);
+        voice.Say(Current.Name,keepCurrent:true);
     }
 
     private void Render()
@@ -284,7 +290,11 @@ public partial class Garage : Node
         if(!game!.Fit(profile)) return;
         profile.Save();
         sound.Ring(profile.Volume,true,game.Complete);
-        if(game.Complete) Show(Page.Finish);
+        if(game.Complete)
+        {
+            Show(Page.Finish);
+            voice.Praise(index==list.Length-1 && list.All(v=>profile.Done.Contains(v.Id)));
+        }
         else { ShowRemaining(); Render(); }
     }
 
@@ -292,21 +302,28 @@ public partial class Garage : Node
     {
         Key(ui,"Back",R(20,7,72,72),Back,Blue,Mark.Left);
         Title(page==Page.About?"Об авторе":"Настройки");
-        Plate(ui,R(M-375,139,750,522),"fffef4",42,10);
         if(page==Page.About)
         {
+            Plate(ui,R(M-375,139,750,522),"fffef4",42,10);
             contacts.Draw(ui,M);
             return;
         }
+        Plate(ui,R(M-375,121,750,570),"fffef4",42,10);
+        static float RowY(int row) => 143+row*90;
         void Row(string id,string label,int row,int value,int step,int min,int max,Action<int> change)
         {
-            float y=165+row*97;
+            float y=RowY(row);
             Text(ui,label,R(M-355,y,348,74),26);
             void Adjust(int d)
             {
                 change(Math.Clamp(value+d*step,min,max));
                 profile.Save();
                 if (id=="Music") music.SetTheme(false,profile.MusicVolume);
+                else if (id=="Voice")
+                {
+                    voice.SetLevel(profile.VoiceVolume);
+                    voice.Say(Current.Name);
+                }
                 else sound.Ring(profile.Volume);
                 Render();
             }
@@ -316,16 +333,17 @@ public partial class Garage : Node
         }
         Row("Volume","Звуки игры",0,profile.Volume,10,0,100,v=>profile.Volume=v);
         Row("Music","Музыка",1,profile.MusicVolume,10,0,100,v=>profile.MusicVolume=v);
-        Row("Speed","Скорость поворота",2,profile.Speed,25,50,150,v=>profile.Speed=v);
-        Text(ui,"Качество графики",R(M-355,456,348,74),26);
-        var quality=Key(ui,"Quality",R(M+15,456,314,74),()=>
+        Row("Voice","Озвучка",2,profile.VoiceVolume,10,0,100,v=>profile.VoiceVolume=v);
+        Row("Speed","Скорость поворота",3,profile.Speed,25,50,150,v=>profile.Speed=v);
+        Text(ui,"Качество графики",R(M-355,RowY(4),348,74),26);
+        var quality=Key(ui,"Quality",R(M+15,RowY(4),314,74),()=>
         {
             profile.High=!profile.High;
             profile.Save(); stage.Quality(profile.High); Render();
         },Green);
         Text(quality,profile.High?"Высокое":"Экономное",R(0,0,314,74),26,"ffffff");
-        Text(ui,"Счётчик FPS",R(M-355,553,348,74),26);
-        var toggle=Key(ui,"ToggleFps",R(M+15,553,314,74),()=>
+        Text(ui,"Счётчик FPS",R(M-355,RowY(5),348,74),26);
+        var toggle=Key(ui,"ToggleFps",R(M+15,RowY(5),314,74),()=>
         {
             profile.ShowFps=!profile.ShowFps;
             profile.Save();
@@ -351,7 +369,10 @@ public partial class Garage : Node
         if (what==NotificationApplicationResumed || what==NotificationApplicationFocusIn)
             music.Suspend(false);
         if (what==NotificationApplicationPaused || what==NotificationApplicationFocusOut || what==NotificationWMWindowFocusOut)
+        {
+            voice.Cancel();
             CancelGesture();
+        }
     }
 
     private void CancelGesture()
@@ -434,6 +455,7 @@ public partial class Garage : Node
             if(!slot.GetRect().HasPoint(pos) || !game!.Select(p)) continue;
             gesture=Gesture.Card;
             stage.Focus(p.Angle);
+            voice.Say(p.Name);
             sound.Ring(profile.Volume);
             RefreshHint();
             return;
