@@ -863,5 +863,471 @@
       }
     ],
     "Tile": 132
+  },
+  {
+    "Id": "scooter",
+    "Name": "Самокат",
+    "Parts": [
+      {
+        "Id": "Rollers",
+        "Name": "Колёса",
+        "Angle": 8,
+        "Tile": 145
+      },
+      {
+        "Id": "Deck",
+        "Name": "Площадка для ног",
+        "Angle": -30,
+        "Tile": 146
+      },
+      {
+        "Id": "Brake",
+        "Name": "Тормоз",
+        "Angle": -63,
+        "Tile": 147
+      },
+      {
+        "Id": "Column",
+        "Name": "Рулевая стойка",
+        "Angle": 53,
+        "Tile": 148
+      },
+      {
+        "Id": "Handle",
+        "Name": "Руль",
+        "Angle": -23,
+        "Tile": 149
+      },
+      {
+        "Id": "Bell",
+        "Name": "Звонок",
+        "Angle": 64,
+        "Tile": 150
+      }
+    ],
+    "Tile": 144
+  },
+  {
+    "Id": "mixer",
+    "Name": "Бетономешалка",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 12,
+        "Tile": 152
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 153
+      },
+      {
+        "Id": "Cradle",
+        "Name": "Опоры барабана",
+        "Angle": -30,
+        "Tile": 154
+      },
+      {
+        "Id": "Drum",
+        "Name": "Барабан",
+        "Angle": 10,
+        "Tile": 155
+      },
+      {
+        "Id": "Chute",
+        "Name": "Лоток",
+        "Angle": -65,
+        "Tile": 156
+      },
+      {
+        "Id": "Beacon",
+        "Name": "Мигалка",
+        "Angle": 24,
+        "Tile": 157
+      }
+    ],
+    "Tile": 151
+  },
+  {
+    "Id": "vacuum",
+    "Name": "Робот-пылесос",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёсики",
+        "Angle": -24,
+        "Tile": 159
+      },
+      {
+        "Id": "Brush",
+        "Name": "Щётки",
+        "Angle": 58,
+        "Tile": 160
+      },
+      {
+        "Id": "Housing",
+        "Name": "Корпус",
+        "Angle": -40,
+        "Tile": 161
+      },
+      {
+        "Id": "Cover",
+        "Name": "Крышка",
+        "Angle": 35,
+        "Tile": 162
+      },
+      {
+        "Id": "Bumper",
+        "Name": "Бампер",
+        "Angle": 63,
+        "Tile": 163
+      },
+      {
+        "Id": "Scanner",
+        "Name": "Датчик",
+        "Angle": -10,
+        "Tile": 164
+      }
+    ],
+    "Tile": 158
+  },
+  {
+    "Id": "dozer",
+    "Name": "Бульдозер",
+    "Parts": [
+      {
+        "Id": "Tracks",
+        "Name": "Гусеницы",
+        "Angle": 5,
+        "Tile": 166
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 167
+      },
+      {
+        "Id": "Hood",
+        "Name": "Капот",
+        "Angle": 52,
+        "Tile": 168
+      },
+      {
+        "Id": "Pipe",
+        "Name": "Выхлопная труба",
+        "Angle": -21,
+        "Tile": 169
+      },
+      {
+        "Id": "Lift",
+        "Name": "Подъёмники",
+        "Angle": -30,
+        "Tile": 170
+      },
+      {
+        "Id": "Blade",
+        "Name": "Отвал",
+        "Angle": 61,
+        "Tile": 171
+      }
+    ],
+    "Tile": 165
+  },
+  {
+    "Id": "train",
+    "Name": "Паровоз",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 7,
+        "Tile": 173
+      },
+      {
+        "Id": "Rods",
+        "Name": "Шатуны",
+        "Angle": -13,
+        "Tile": 174
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": -38,
+        "Tile": 175
+      },
+      {
+        "Id": "Boiler",
+        "Name": "Котёл",
+        "Angle": 30,
+        "Tile": 176
+      },
+      {
+        "Id": "Chimney",
+        "Name": "Дымовая труба",
+        "Angle": -18,
+        "Tile": 177
+      },
+      {
+        "Id": "Light",
+        "Name": "Фонарь",
+        "Angle": 65,
+        "Tile": 178
+      },
+      {
+        "Id": "Whistle",
+        "Name": "Свисток",
+        "Angle": -45,
+        "Tile": 179
+      }
+    ],
+    "Tile": 172
+  },
+  {
+    "Id": "scraper",
+    "Name": "Скрепер",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": 14,
+        "Tile": 181
+      },
+      {
+        "Id": "Tractor",
+        "Name": "Тягач",
+        "Angle": 50,
+        "Tile": 182
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 183
+      },
+      {
+        "Id": "Bowl",
+        "Name": "Ковш для грунта",
+        "Angle": -20,
+        "Tile": 184
+      },
+      {
+        "Id": "Gate",
+        "Name": "Задняя стенка",
+        "Angle": -58,
+        "Tile": 185
+      },
+      {
+        "Id": "Edge",
+        "Name": "Срезающая кромка",
+        "Angle": 30,
+        "Tile": 186
+      },
+      {
+        "Id": "Neck",
+        "Name": "Сцепка",
+        "Angle": -38,
+        "Tile": 187
+      },
+      {
+        "Id": "Beacon",
+        "Name": "Мигалка",
+        "Angle": -35,
+        "Tile": 188
+      }
+    ],
+    "Tile": 180
+  },
+  {
+    "Id": "combine",
+    "Name": "Комбайн",
+    "Parts": [
+      {
+        "Id": "Wheels",
+        "Name": "Колёса",
+        "Angle": -19,
+        "Tile": 190
+      },
+      {
+        "Id": "Hopper",
+        "Name": "Зерновой бункер",
+        "Angle": -46,
+        "Tile": 191
+      },
+      {
+        "Id": "Cab",
+        "Name": "Кабина",
+        "Angle": 48,
+        "Tile": 192
+      },
+      {
+        "Id": "Spout",
+        "Name": "Выгрузная труба",
+        "Angle": -20,
+        "Tile": 193
+      },
+      {
+        "Id": "Header",
+        "Name": "Жатка",
+        "Angle": 50,
+        "Tile": 194
+      },
+      {
+        "Id": "Reel",
+        "Name": "Мотовило",
+        "Angle": 65,
+        "Tile": 195
+      },
+      {
+        "Id": "Beacon",
+        "Name": "Мигалка",
+        "Angle": -35,
+        "Tile": 196
+      }
+    ],
+    "Tile": 189
+  },
+  {
+    "Id": "sub",
+    "Name": "Подводная лодка",
+    "Parts": [
+      {
+        "Id": "Hull",
+        "Name": "Корпус",
+        "Angle": -24,
+        "Tile": 198
+      },
+      {
+        "Id": "Tower",
+        "Name": "Рубка",
+        "Angle": 37,
+        "Tile": 199
+      },
+      {
+        "Id": "Scope",
+        "Name": "Перископ",
+        "Angle": -16,
+        "Tile": 200
+      },
+      {
+        "Id": "Windows",
+        "Name": "Иллюминаторы",
+        "Angle": 6,
+        "Tile": 201
+      },
+      {
+        "Id": "Fins",
+        "Name": "Рули глубины",
+        "Angle": -46,
+        "Tile": 202
+      },
+      {
+        "Id": "Propeller",
+        "Name": "Винт",
+        "Angle": -73,
+        "Tile": 203
+      },
+      {
+        "Id": "Searchlight",
+        "Name": "Прожектор",
+        "Angle": 62,
+        "Tile": 204
+      }
+    ],
+    "Tile": 197
+  },
+  {
+    "Id": "rover",
+    "Name": "Луноход",
+    "Parts": [
+      {
+        "Id": "Legs",
+        "Name": "Подвеска",
+        "Angle": -23,
+        "Tile": 206
+      },
+      {
+        "Id": "Wheels",
+        "Name": "Шесть колёс",
+        "Angle": 9,
+        "Tile": 207
+      },
+      {
+        "Id": "Core",
+        "Name": "Научный модуль",
+        "Angle": 40,
+        "Tile": 208
+      },
+      {
+        "Id": "Panels",
+        "Name": "Солнечные батареи",
+        "Angle": -42,
+        "Tile": 209
+      },
+      {
+        "Id": "Camera",
+        "Name": "Камера",
+        "Angle": 55,
+        "Tile": 210
+      },
+      {
+        "Id": "Antenna",
+        "Name": "Антенна",
+        "Angle": -31,
+        "Tile": 211
+      },
+      {
+        "Id": "Probe",
+        "Name": "Манипулятор",
+        "Angle": 35,
+        "Tile": 212
+      }
+    ],
+    "Tile": 205
+  },
+  {
+    "Id": "rocket",
+    "Name": "Космическая ракета",
+    "Parts": [
+      {
+        "Id": "Engine",
+        "Name": "Двигатель",
+        "Angle": -48,
+        "Tile": 214
+      },
+      {
+        "Id": "Shell",
+        "Name": "Корпус",
+        "Angle": -20,
+        "Tile": 215
+      },
+      {
+        "Id": "Capsule",
+        "Name": "Носовой обтекатель",
+        "Angle": 32,
+        "Tile": 216
+      },
+      {
+        "Id": "Fins",
+        "Name": "Стабилизаторы",
+        "Angle": -36,
+        "Tile": 217
+      },
+      {
+        "Id": "Window",
+        "Name": "Иллюминатор",
+        "Angle": 15,
+        "Tile": 218
+      },
+      {
+        "Id": "Hatch",
+        "Name": "Люк",
+        "Angle": 72,
+        "Tile": 219
+      }
+    ],
+    "Tile": 213
   }
 ]

@@ -1,5 +1,5 @@
 """Run with Blender in background mode. Design coordinates: forward, height, width."""
-import bpy, bmesh, json, math, struct, zlib
+import bpy, bmesh, json, math, struct, sys, zlib
 import numpy as np
 from pathlib import Path
 from mathutils import Vector
@@ -459,6 +459,345 @@ def special(k):
         box(.15,2.54,0,.27,.096,4.62,TIRE)
         disc(.15,2.62,0,.21,.16,GOLD,(0,1,0))
 
+UP = (0,1,0)
+NOSE = (1,0,0)
+
+def turned(center, axis, rings, color):
+    # Revolve a profile around an arbitrary local axis, with closed end caps.
+    rot = Vector((0,0,1)).rotation_difference(xyz(axis).normalized())
+    points, faces = [], []
+    sides = 32
+    for height, radius in rings:
+        for i in range(sides):
+            a = math.tau*i/sides
+            local = Vector((radius*math.cos(a),radius*math.sin(a),height))
+            points.append(tuple(xyz(center) + rot @ local))
+    end = len(points)-sides
+    for i in range(sides):
+        j = (i+1)%sides
+        for offset in range(0,end,sides):
+            a,b = offset+i,offset+j
+            faces.extend([(a,b,b+sides),(a,b+sides,a+sides)])
+        if 0<i<sides-1:
+            faces.extend([(0,j,i),(end,end+i,end+j)])
+    pieces[active].append((points,faces,color))
+
+
+def scooter():
+    box(-.1,.29,0,2.38,.13,.34,TEAL)
+    rod((.91,.27,0),(1.13,.62,0),.09,TEAL)
+    rod((1.13,.62,0),(1.22,.29,0),.055,NAVY)
+    part('Rollers','Колёса',8)
+    for x in (-1.24,1.22):
+        tire(x,.28,0,.28,.18,ORANGE)
+    part('Deck','Площадка для ног',-30)
+    box(-.15,.415,0,1.95,.15,.57,GOLD)
+    for x in (-.71,-.43,-.15,.13,.41):
+        box(x,.49,0,.095,.03,.43,ORANGE)
+    part('Brake','Тормоз',-63)
+    rod((-1.03,.54,0),(-1.48,.65,0),.068,NAVY)
+    box(-1.34,.66,0,.49,.11,.31,RED)
+    part('Column','Рулевая стойка',53)
+    rod((1.14,.55,0),(.92,1.96,0),.085,TEAL)
+    rod((.94,1.88,0),(.87,2.23,0),.067,METAL)
+    part('Handle','Руль',-23)
+    rod((.87,2.23,-.71),(.87,2.23,.71),.06,NAVY)
+    for s in (-1,1):
+        rod((.87,2.23,s*.37),(.87,2.23,s*.73),.095,ORANGE)
+    part('Bell','Звонок',64)
+    disc(.87,2.34,.24,.14,.18,GOLD,UP,.065)
+    box(.8,2.31,.38,.16,.07,.15,NAVY)
+
+
+def mixer():
+    box(0,.66,0,4.35,.31,1.34,NAVY)
+    wheels(.5,offset=1.53)
+    cabin(1.54,1.09,TEAL)
+    part('Cradle','Опоры барабана',-30)
+    for x,y in [(-1.76,1.24),(.48,1.06)]:
+        box(x,y,0,.32,2*(y-.74),1.2,ORANGE)
+    part('Drum','Барабан',10)
+    p = Vector((-.69,1.75,0))
+    axis = Vector((1,-.28,0)).normalized()
+    turned(p,axis,[(-1.5,.4),(-1.43,.44),(-.57,.91),(-.34,.96),(.54,.96),(.83,.86),(1.39,.33)],WHITE)
+    for off,r in [(-.39,.97),(.25,.97)]:
+        turned(p,axis,[(off,r),(off+.24,r)],BLUE)
+    disc(*(p-axis*1.52),.47,.15,TEAL,axis)
+    disc(*(p-axis*1.61),.35,.05,NAVY,axis)
+    part('Chute','Лоток',-65)
+    rod((-2.08,1.82,0),(-2.87,.86,0),.18,GOLD)
+    box(-2.1,1.89,0,.6,.21,.69,GOLD)
+    part('Beacon','Мигалка',24)
+    disc(1.54,2.38,0,.17,.22,ORANGE,UP)
+
+
+def vacuum():
+    disc(0,.36,0,1.41,.2,NAVY,UP,.08)
+    part('Wheels','Колёсики',-24)
+    for s in (-1,1):
+        tire(-.38,.21,s*.96,.21,.31)
+    disc(.98,.19,0,.16,.22,TIRE)
+    part('Brush','Щётки',58)
+    for s in (-1,1):
+        for i in range(3):
+            a=i*math.tau/3 + .62
+            rod((.95,.13,s*.9),(.95+.69*math.cos(a),.13,s*(.9+.69*math.sin(a))),.066,ORANGE)
+        disc(.95,.14,s*.9,.18,.18,GOLD,UP)
+    part('Housing','Корпус',-40)
+    disc(0,.59,0,1.49,.47,TEAL,UP,.13)
+    disc(0,.75,0,1.49,.08,WHITE,UP)
+    part('Cover','Крышка',35)
+    disc(0,.81,0,1.42,.16,WHITE,UP,.06)
+    disc(.56,.91,0,.14,.042,MINT,UP)
+    part('Bumper','Бампер',63)
+    box(1.4,.59,0,.24,.39,1.24,NAVY,.11)
+    for s in (-1,1):
+        disc(1.53,.61,.29*s,.083,.05,SKY,NOSE)
+    part('Scanner','Датчик',-10)
+    disc(-.4,.95,0,.45,.19,NAVY,UP)
+    disc(-.4,1.07,0,.45,.11,ORANGE,UP)
+    disc(-.4,1.16,0,.42,.13,WHITE,UP)
+
+
+def dozer():
+    box(-.31,.72,0,3.21,.38,1.13,NAVY)
+    part('Tracks','Гусеницы',5)
+    for s in (-1,1):
+        box(-.33,.44,s*.8,3.31,.87,.61,TIRE,.26)
+        for i in range(5):
+            disc(-1.58+.62*i,.43,s*1.09,.29,.12,GOLD)
+            disc(-1.58+.62*i,.43,s*1.16,.135,.05,NAVY)
+        for i in range(11):
+            box(-1.73+.28*i,.87,s*.8,.15,.065,.63,NAVY)
+    cabin(-1.03,1.37,GOLD)
+    part('Hood','Капот',52)
+    box(.41,1.31,0,1.65,.91,1.33,GOLD,.14)
+    box(1.23,1.31,0,.09,.63,1.02,NAVY)
+    for i in range(4):
+        box(1.29,1.1+i*.14,0,.044,.046,.88,METAL)
+    part('Pipe','Выхлопная труба',-21)
+    disc(.28,2.02,.37,.09,.72,TIRE,UP)
+    disc(.28,2.38,.37,.14,.11,METAL,UP)
+    part('Lift','Подъёмники',-30)
+    for s in (-1,1):
+        rod((-.32,.45,1.29*s),(1.81,.59,1.29*s),.104,ORANGE)
+        rod((.53,1.59,.66*s),(1.8,.91,1.12*s),.076,METAL)
+    part('Blade','Отвал',61)
+    box(1.91,.79,0,.26,1.42,3.01,GOLD,.11)
+    box(2.07,.23,0,.34,.26,3.1,METAL)
+    for s in (-1,1):
+        box(2.03,.87,1.45*s,.43,1.21,.13,ORANGE)
+
+
+def train():
+    box(0,.79,0,4.11,.26,1.48,RED)
+    part('Wheels','Колёса',7)
+    for s in (-1,1):
+        for x,r in [(-1.23,.64),(.14,.64),(1.31,.43)]:
+            disc(x,r,.76*s,r,.3,TIRE)
+            disc(x,r,.91*s,r*.83,.1,RED)
+            disc(x,r,.99*s,r*.34,.08,GOLD)
+    part('Rods','Шатуны',-13)
+    for s in (-1,1):
+        rod((-1.23,.6,1.08*s),(.14,.6,1.08*s),.094,METAL)
+        rod((.14,.6,1.08*s),(1.31,.43,1.08*s),.072,METAL)
+    part('Cab','Кабина',-38)
+    box(-1.29,1.45,0,1.34,1.01,1.59,BLUE)
+    box(-1.29,2.22,0,1.2,.89,1.47,SKY)
+    for s in (-1,1):
+        for x in (-1.83,-.75):
+            box(x,2.19,s*.7,.16,.94,.18,BLUE)
+    box(-1.29,2.72,0,1.67,.24,1.92,RED)
+    part('Boiler','Котёл',30)
+    disc(.57,1.54,0,.68,2.54,BLUE,NOSE,.1)
+    for x in (-.39,.56,1.68):
+        disc(x,1.54,0,.703,.109,GOLD,NOSE)
+    disc(1.86,1.54,0,.62,.18,NAVY,NOSE)
+    part('Chimney','Дымовая труба',-18)
+    turned((1.18,2.13,0),UP,[(0,.2),(.43,.2),(.74,.37),(.82,.37)],TIRE)
+    disc(1.18,2.96,0,.41,.13,RED,UP)
+    part('Light','Фонарь',65)
+    disc(2.01,1.54,0,.32,.15,RED,NOSE)
+    disc(2.11,1.54,0,.245,.09,'fff7a4',NOSE)
+    part('Whistle','Свисток',-45)
+    disc(-.12,2.34,0,.18,.42,GOLD,UP)
+    disc(-.12,2.56,0,.22,.11,ORANGE,UP)
+
+
+def scraper():
+    box(.06,.68,0,5.01,.26,1.01,NAVY)
+    part('Wheels','Колёса',14)
+    for s in (-1,1):
+        for x in (-2.03,2.06):
+            tire(x,.64,s*.89,.64,.51,GOLD)
+    part('Tractor','Тягач',50)
+    box(2.03,1.25,0,1.53,.69,1.59,GOLD)
+    box(2.81,1.26,0,.1,.36,1.22,TIRE)
+    cabin(1.85,1.66,ORANGE,1.01)
+    part('Bowl','Ковш для грунта',-20)
+    box(-.61,.78,0,2.81,.27,1.96,ORANGE)
+    for s in (-1,1):
+        box(-.52,1.28,.92*s,2.39,1,.19,GOLD)
+        for x in (-1.21,-.69,-.17):
+            box(x,1.21,1.02*s,.12,.71,.08,ORANGE)
+    part('Gate','Задняя стенка',-58)
+    box(-1.71,1.32,0,.22,1.14,1.76,GOLD)
+    box(-2.06,1.31,0,.7,.41,1.42,ORANGE)
+    part('Edge','Срезающая кромка',30)
+    box(.74,.48,0,.32,.66,1.94,METAL)
+    box(.91,.21,0,.36,.15,1.99,NAVY)
+    part('Neck','Сцепка',-38)
+    for s in (-1,1):
+        rod((.15,1.31,.87*s),(.89,2.09,.47*s),.1,ORANGE)
+        rod((.89,2.09,.47*s),(1.56,1.29,.49*s),.11,NAVY)
+        disc(.16,1.32,1.04*s,.162,.13,METAL)
+    beacon(1.84,2.9)
+
+def combine():
+    box(-.41,.84,0,3.47,.31,1.34,NAVY)
+    part('Wheels','Колёса',-19)
+    for s in (-1,1):
+        tire(-1.61,.48,.85*s,.48,.42,GOLD)
+        tire(.56,.78,.92*s,.78,.53,GOLD)
+    part('Hopper','Зерновой бункер',-46)
+    box(-1.11,1.58,0,2.13,1.35,1.69,MINT,.16)
+    box(-1.08,2.27,0,2.23,.23,1.83,'59ae37')
+    box(-1.06,2.4,0,1.88,.08,1.47,GOLD)
+    cabin(.57,1.68,MINT)
+    part('Spout','Выгрузная труба',-20)
+    rod((-.81,1.81,.7),(-1.31,2.49,1.13),.139,TEAL)
+    rod((-1.31,2.49,1.13),(-2.31,2.51,1.78),.14,TEAL)
+    rod((-2.31,2.51,1.78),(-2.4,2.17,1.83),.17,TIRE)
+    part('Header','Жатка',50)
+    box(1.82,.38,0,1.18,.24,3.64,RED)
+    for s in (-1,1):
+        box(1.81,.61,1.79*s,1.35,.61,.16,RED)
+        rod((.29,.88,s*.43),(1.85,.38,s*1.03),.12,METAL)
+    part('Reel','Мотовило',65)
+    disc(1.99,.89,0,.115,3.57,GOLD)
+    for i in range(5):
+        a=i*math.tau/5
+        x,y=1.99+.43*math.cos(a),.89+.43*math.sin(a)
+        disc(x,y,0,.048,3.49,GOLD,b=.01)
+        for z in (-1.52,0,1.52):
+            rod((1.99,.89,z),(x,y,z),.05,ORANGE)
+    beacon(.59,2.95)
+
+
+def submarine():
+    disc(0,1.14,0,.24,3.81,NAVY,NOSE)
+    part('Hull','Корпус',-24)
+    turned((0,1.14,0),NOSE,[(-2.2,.19),(-1.74,.47),(-1.09,.79),(-.57,.9),
+        (.88,.9),(1.36,.82),(1.7,.64),(1.94,.39),(2.03,.15),(2.04,.05)],GOLD)
+    part('Tower','Рубка',37)
+    box(.02,2.13,0,1.16,.71,.83,TEAL,.23)
+    box(.02,2.42,0,1.26,.14,.87,RED)
+    part('Scope','Перископ',-16)
+    rod((.04,2.41,0),(.04,3.01,0),.108,NAVY)
+    rod((-.04,2.99,0),(.44,2.99,0),.13,NAVY)
+    disc(.46,2.99,0,.158,.09,SKY,NOSE)
+    part('Windows','Иллюминаторы',6)
+    for s in (-1,1):
+        for x in (-.74,.02,.78):
+            disc(x,1.18,.85*s,.315,.16,TEAL)
+            disc(x,1.18,.94*s,.246,.09,NAVY)
+            disc(x,1.18,1.01*s,.195,.07,SKY)
+            disc(x+.06,1.25,1.05*s,.062,.025,WHITE)
+    part('Fins','Рули глубины',-46)
+    box(-1.83,1.16,0,.62,.18,2.46,RED)
+    box(-1.84,1.26,0,.59,1.76,.18,RED)
+    part('Propeller','Винт',-73)
+    disc(-2.32,1.14,0,.17,.46,NAVY,NOSE)
+    for i in range(4):
+        a=i*math.pi/2+.5
+        rod((-2.4,1.14,0),(-2.4,1.14+.62*math.cos(a),.62*math.sin(a)),.12,TEAL)
+    part('Searchlight','Прожектор',62)
+    disc(2,1.14,0,.31,.25,TEAL,NOSE)
+    disc(2.15,1.14,0,.25,.12,WHITE,NOSE)
+
+
+def rover():
+    box(0,.92,0,2.87,.24,1.46,NAVY)
+    part('Legs','Подвеска',-23)
+    for s in (-1,1):
+        for x in (-1.56,0,1.56):
+            rod((x*.65,1.03,.63*s),(x,.46,1.27*s),.073,METAL)
+            rod((x*.54,.86,.7*s),(x,.46,1.05*s),.06,ORANGE)
+    part('Wheels','Шесть колёс',9)
+    for s in (-1,1):
+        for x in (-1.56,0,1.56):
+            tire(x,.46,1.29*s,.46,.39,ORANGE)
+    part('Core','Научный модуль',40)
+    box(0,1.27,0,2.76,.58,1.64,WHITE)
+    box(0,1.27,0,2.79,.16,1.67,ORANGE)
+    part('Panels','Солнечные батареи',-42)
+    for s in (-1,1):
+        box(-.47,1.62,1.34*s,1.82,.14,1.48,METAL)
+        for i in range(4):
+            for j in range(3):
+                box(-1.1+.42*i,1.71,(.91+.43*j)*s,.393,.07,.402,BLUE,.016)
+    part('Camera','Камера',55)
+    disc(.77,1.95,0,.11,1.13,NAVY,UP)
+    box(.77,2.46,0,.59,.53,1.41,WHITE)
+    for s in (-1,1):
+        disc(1.06,2.46,.36*s,.226,.21,TIRE,NOSE)
+        disc(1.18,2.46,.36*s,.152,.08,SKY,NOSE)
+    part('Antenna','Антенна',-31)
+    rod((-.79,1.46,0),(-.79,2.19,0),.059,METAL)
+    turned((-.79,2.19,0),(-.61,.72,.26),[(-.21,.1),(-.08,.38),(.12,.58),(.17,.58)],GOLD)
+    rod((-.79,2.19,0),(-1.12,2.58,.13),.052,NAVY)
+    part('Probe','Манипулятор',35)
+    rod((1.19,1.17,.54),(1.85,1.79,.66),.092,ORANGE)
+    rod((1.85,1.79,.66),(2.41,.98,.69),.087,NAVY)
+    disc(1.85,1.79,.66,.17,.34,METAL)
+    box(2.42,.88,.69,.34,.29,.43,ORANGE)
+
+
+def rocket():
+    disc(0,2.15,0,.25,3.38,METAL,UP)
+    disc(0,.66,0,.78,.23,NAVY,UP)
+    part('Engine','Двигатель',-48)
+    turned((0,.48,0),UP,[(-.44,.63),(-.33,.63),(.04,.37),(.16,.42)],TIRE)
+    disc(0,.17,0,.64,.13,ORANGE,UP)
+    part('Shell','Корпус',-20)
+    turned((0,0,0),UP,[(.68,.78),(1.15,.88),(2.86,.88),(3.42,.81),(3.8,.7)],WHITE)
+    disc(0,1.23,0,.89,.24,BLUE,UP)
+    disc(0,3.52,0,.81,.19,TEAL,UP)
+    part('Capsule','Носовой обтекатель',32)
+    turned((0,3.76,0),UP,[(0,.73),(.32,.65),(.64,.5),(.99,.26),(1.18,.06),(1.19,.02)],RED)
+    part('Fins','Стабилизаторы',-36)
+    for i in range(3):
+        a=math.tau*i/3+.21
+        x,z=math.cos(a),math.sin(a)
+        rod((x*.66,1.94,z*.66),(x*1.39,.51,z*1.39),.25,RED)
+        disc(x*1.39,.35,z*1.39,.27,.54,RED,UP,.08)
+        disc(x*1.39,.09,z*1.39,.29,.17,NAVY,UP)
+    part('Window','Иллюминатор',15)
+    for s in (-1,1):
+        disc(0,2.56,.84*s,.498,.18,BLUE)
+        disc(0,2.56,.96*s,.394,.11,NAVY)
+        disc(0,2.56,1.03*s,.324,.08,SKY)
+        disc(.09,2.67,1.08*s,.099,.03,WHITE)
+    part('Hatch','Люк',72)
+    box(.84,2.32,0,.18,1.26,.91,TEAL,.08)
+    box(.94,2.32,0,.09,1.01,.68,WHITE)
+    box(1,2.28,.17,.11,.08,.23,ORANGE)
+
+
+ADDITIONS = [
+    ('scooter','Самокат',scooter),
+    ('mixer','Бетономешалка',mixer),
+    ('vacuum','Робот-пылесос',vacuum),
+    ('dozer','Бульдозер',dozer),
+    ('train','Паровоз',train),
+    ('scraper','Скрепер',scraper),
+    ('combine','Комбайн',combine),
+    ('sub','Подводная лодка',submarine),
+    ('rover','Луноход',rover),
+    ('rocket','Космическая ракета',rocket),
+]
+
+
 def thumbnail(groups):
     # Orthographic z-buffer. Supersample before packing the atlas.
     side=320
@@ -491,9 +830,9 @@ def thumbnail(groups):
                 light=max(0,n@[.36,.74,-.56]/np.linalg.norm(n))
                 rgb[t:u,l:h][pick]=[*np.minimum(255,base*(.68+.4*light)+light**8*26),255]
     tiles.append(rgb.reshape(160,2,160,2,4).mean((1,3)).astype(np.uint8))
-    return len(tiles)-1
+    return tile_base+len(tiles)-1
 
-def pack():
+def pack(filename):
     img=np.zeros((((len(tiles)+11)//12)*160,1920,4),dtype=np.uint8)
     for i,tile in enumerate(tiles):
         x,y=i%12*160,i//12*160
@@ -502,8 +841,7 @@ def pack():
         return struct.pack('>I',len(payload))+key+payload+struct.pack('>I',zlib.crc32(key+payload))
     png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>2I5B',1920,len(img),8,6,0,0,0))
     png+=chunk(b'IDAT',zlib.compress(b''.join(b'\0'+row.tobytes() for row in img)))
-    (OUT/'cards.png').write_bytes(png+chunk(b'IEND',b''))
-    (OUT/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding='utf8')
+    (OUT/filename).write_bytes(png+chunk(b'IEND',b''))
 
 def export():
     for key,group in pieces.items():
@@ -531,7 +869,14 @@ def export():
         p['Tile']=thumbnail([pieces[p['Id']]])
     catalog.append(current)
 
-for k,name in [["bike","Велосипед"],["moto","Мотоцикл"],["moped","Мопед"],["car","Легковая машина"],["tractor","Трактор"],["loader","Погрузчик"],["digger","Экскаватор"],["crane","Автокран"],["heli","Вертолёт"],["boat","Катер"],["plane","Самолёт"],["roller","Каток"],["garbage","Мусоровоз"],["tipper","Самосвал"],["bus","Автобус"],["medic","Скорая помощь"],["fire","Пожарная машина"],["jeep","Внедорожник"],["race","Гоночная машина"]]:
+ORIGINAL = [["bike","Велосипед"],["moto","Мотоцикл"],["moped","Мопед"],["car","Легковая машина"],["tractor","Трактор"],["loader","Погрузчик"],["digger","Экскаватор"],["crane","Автокран"],["heli","Вертолёт"],["boat","Катер"],["plane","Самолёт"],["roller","Каток"],["garbage","Мусоровоз"],["tipper","Самосвал"],["bus","Автобус"],["medic","Скорая помощь"],["fire","Пожарная машина"],["jeep","Внедорожник"],["race","Гоночная машина"]]
+tile_base = 0
+extra_only = '--extra' in sys.argv
+if extra_only:
+    catalog = json.loads((OUT/'catalog.json').read_text(encoding='utf8'))[:len(ORIGINAL)]
+    assert [[v['Id'],v['Name']] for v in catalog] == ORIGINAL
+
+for k,name in ([] if extra_only else ORIGINAL):
     print('Creating',k,flush=True)
     pieces={}
     current=dict(Id=k,Name=name,Parts=[])
@@ -556,4 +901,19 @@ for k,name in [["bike","Велосипед"],["moto","Мотоцикл"],["moped
         else:
             cars(k)
     export()
-pack()
+if not extra_only:
+    pack('cards.png')
+
+# Each atlas contains up to 12 x 12 cards. Preserve the published tile IDs.
+tile_base = 144
+tiles.clear()
+for k,name,build in ADDITIONS:
+    print('Creating',k,flush=True)
+    pieces={}
+    current=dict(Id=k,Name=name,Parts=[])
+    part('Frame')
+    build()
+    export()
+assert len(tiles) <= 144
+pack('extra.png')
+(OUT/'catalog.json').write_text(json.dumps(catalog,ensure_ascii=False,indent=2),encoding='utf8')

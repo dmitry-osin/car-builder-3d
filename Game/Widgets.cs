@@ -121,7 +121,10 @@ public static class Widgets
 
     public static TextureRect Picture(Control parent,int tile,Rect2 rect,string id="Picture")
     {
-        var tex = new AtlasTexture { Atlas=GD.Load<Texture2D>("res://Art/cards.png"),
+        const int pageSize = 12*12;
+        string path = tile < pageSize ? "res://Art/cards.png" : "res://Art/extra.png";
+        tile %= pageSize;
+        var tex = new AtlasTexture { Atlas=GD.Load<Texture2D>(path),
             Region=R(tile%12*160,tile/12*160,160,160), FilterClip=true };
         return Put(parent,new TextureRect { Texture=tex, ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode=TextureRect.StretchModeEnum.KeepAspectCentered },rect,id);

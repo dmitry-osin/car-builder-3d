@@ -92,6 +92,7 @@ func saved():
 func run():
     await restart()
     check(node("Fps") == null,"FPS hidden by default")
+    check(levels.size()==29 and levels[18].Id=="race" and levels[19].Id=="scooter","catalog order")
     var menu = app.get_node("Music/Menu")
     var music = app.get_node("Music/Build")
     check(menu.playing and not music.playing, "menu music")
@@ -163,6 +164,7 @@ func run():
     check(node("Progress").text == "0 / 5","interruption")
     await tap("Home")
     await tap("Play")
+    var steps = 0
     for i in levels.size():
         var vehicle = levels[i]
         check(node("Title").text==vehicle.Name, "order "+vehicle.Id)
@@ -170,6 +172,10 @@ func run():
         for j in count:
             if node("Card"+str(j)) == null: await tap("More")
             var card = "Card"+str(j)
+            var thumb = node(card).get_node("Picture").texture
+            var atlas = "extra.png" if i>=19 else "cards.png"
+            check(thumb.atlas.resource_path.ends_with(atlas),"atlas "+vehicle.Id)
+            check(Rect2(Vector2.ZERO,thumb.atlas.get_size()).encloses(thumb.region),"tile "+vehicle.Id)
             if j%2==0:
                 await tap(card)
                 check(node("Hint").text==vehicle.Parts[j].Name,"part name")
@@ -184,6 +190,7 @@ func run():
                 await process_frame
             if failed: return
             check(node("Progress").text == "%d / %d" % [j+1,count],"fit "+vehicle.Id+str(j))
+            steps += 1
             if i==0 and j==0:
                 await restart()
                 await create_timer(.25).timeout
@@ -199,17 +206,23 @@ func run():
                 check(not node("Target").visible,"duplicate")
         check(node("Next") != null and saved().Done.size() == i+1, "unlock")
         print("PASS ", vehicle.Id," ", count)
-        if i in [0,3,6,8,10,16,18]: await shot(vehicle.Id)
+        if i in [0,3,6,8,10,16] or i>=18: await shot(vehicle.Id)
         if i==0:
             await tap("Again")
             check(node("Progress").text == "0 / 5","replay")
             await tap("Home")
             await tap("Level1")
             await tap("Play")
+        elif i==18:
+            await restart()
+            check(node("Name").text.contains("Самокат") and saved().Done.size()==19,"upgrade from 19")
+            await tap("Play")
         else: await tap("Next")
     await restart()
-    check(node("Name").text.contains(levels[-1].Name) and saved().Done.size()==19,"final menu")
-    print("PASS all 19 levels, 122 placements, both gestures, cancel, restart, replay, settings")
+    check(node("Name").text.contains(levels[-1].Name) and saved().Done.size()==levels.size(),"final menu")
+    check(steps==188,"total parts")
+    if failed: return
+    print("PASS all %d levels, %d placements, both gestures, cancel, restart, replay, settings" % [levels.size(),steps])
     app.queue_free()
     await create_timer(.6).timeout
     quit(0)
