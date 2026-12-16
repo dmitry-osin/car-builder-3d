@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "fc38d6c877abb097493682f11e53783b928410b4147a3c61b2b6957eba3d0712",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-03",
+  "time": "2026-12-16T03:46:40.597Z",
+  "author": "Codex",
+  "snapshot": "4d1d63ee1db90e6bf1b2876dbd5c40a25c8a9018b0cdcfc9ccc3b54c73d42221",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "4d1d63ee1db90e6bf1b2876dbd5c40a25c8a9018b0cdcfc9ccc3b54c73d42221",
+    "observation": {
+      "criterion": "CHECK",
+      "status": "passed",
+      "observed": "dotnet build 0 ошибок. tests/play.gd 960x720 и 1600x720 по 19 уровней, 122 установки, код 0. APK arm64 v0.2.0 pro.osin.games.carbuilder.app, подпись v2 и v3, обе мелодии и 19 моделей. SHA256 A63D56E4788006065FB72632F39F7ACBE588F51E140ECC0911AD3733B57071AF. При выходе Godot сообщение shutdown_adb_on_exit. adb devices пуст.",
+      "key": "CHECK/POLISH/local/check"
+    }
+  }
+}

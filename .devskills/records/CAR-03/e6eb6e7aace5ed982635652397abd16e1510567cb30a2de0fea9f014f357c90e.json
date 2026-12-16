@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "e6eb6e7aace5ed982635652397abd16e1510567cb30a2de0fea9f014f357c90e",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-03",
+  "time": "2026-12-16T03:46:39.718Z",
+  "author": "Codex",
+  "snapshot": "4d1d63ee1db90e6bf1b2876dbd5c40a25c8a9018b0cdcfc9ccc3b54c73d42221",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "4d1d63ee1db90e6bf1b2876dbd5c40a25c8a9018b0cdcfc9ccc3b54c73d42221",
+    "observation": {
+      "criterion": "BRAND",
+      "status": "passed",
+      "observed": "Просмотрены заставка, адаптивные слои и иконка. Автозакрытие и касание без перехода на скрытую кнопку проверены tests/play.gd. В APK есть splash_icon и icon.xml с background, foreground и monochrome. aapt2 предупреждает о дополнительной ссылке themed_icon.",
+      "key": "BRAND/POLISH/local/brand"
+    }
+  }
+}

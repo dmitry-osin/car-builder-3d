@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "17d24f8ec11ee48d48cd11fd1f29aad61e1934b033c5895845c7df682980a6e1",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-03",
+  "time": "2026-12-16T03:46:40.166Z",
+  "author": "Codex",
+  "snapshot": "4d1d63ee1db90e6bf1b2876dbd5c40a25c8a9018b0cdcfc9ccc3b54c73d42221",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "4d1d63ee1db90e6bf1b2876dbd5c40a25c8a9018b0cdcfc9ccc3b54c73d42221",
+    "observation": {
+      "criterion": "LINKS",
+      "status": "passed",
+      "observed": "Проверены три кнопки автора, подтверждение, отмена и Back, адреса mailto:d@osin.pro, https://github.com/dmitry-osin и https://osin.app на входе в тестовый обработчик. Внешние приложения не запускались.",
+      "key": "LINKS/POLISH/local/links"
+    }
+  }
+}

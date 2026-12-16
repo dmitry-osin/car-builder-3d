@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "c8efc28d8a229b6ed17b49502ae209d7180e9cb7a0a0f9399e134f6744fc3b73",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-03",
+  "time": "2026-12-16T03:46:39.299Z",
+  "author": "Codex",
+  "snapshot": "4d1d63ee1db90e6bf1b2876dbd5c40a25c8a9018b0cdcfc9ccc3b54c73d42221",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "4d1d63ee1db90e6bf1b2876dbd5c40a25c8a9018b0cdcfc9ccc3b54c73d42221",
+    "observation": {
+      "criterion": "MUSIC",
+      "status": "passed",
+      "observed": "Разные WAV 40 и 53,33 с, проверены фрагменты аудио и тестом два цикла, переключение на сборку, выключение, пауза и повторная загрузка 10 % громкости независимо от эффектов.",
+      "key": "MUSIC/POLISH/local/music"
+    }
+  }
+}

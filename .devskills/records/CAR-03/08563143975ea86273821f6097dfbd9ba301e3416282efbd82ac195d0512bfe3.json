@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "08563143975ea86273821f6097dfbd9ba301e3416282efbd82ac195d0512bfe3",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-03",
+  "time": "2026-12-16T03:37:22.155Z",
+  "author": "Codex",
+  "snapshot": "367f441b79606e0cd4b86608e4e65e25b96fe834ae7a341ba9e312b777fd0c5e",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "367f441b79606e0cd4b86608e4e65e25b96fe834ae7a341ba9e312b777fd0c5e",
+    "observation": {
+      "criterion": "EDGE",
+      "status": "failed",
+      "observed": "Рендер 1280×573, имитация выреза 124/2560. На обоих краях и сверху цвет отсутствующего фона RGB 0.302, код 1.",
+      "key": "EDGE/POLISH/local/edge"
+    }
+  }
+}

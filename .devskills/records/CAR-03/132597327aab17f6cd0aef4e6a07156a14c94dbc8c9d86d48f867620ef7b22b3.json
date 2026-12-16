@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "132597327aab17f6cd0aef4e6a07156a14c94dbc8c9d86d48f867620ef7b22b3",
+  "projectId": "car-builder-3d",
+  "workId": "CAR-03",
+  "time": "2026-12-16T03:46:38.876Z",
+  "author": "Codex",
+  "snapshot": "4d1d63ee1db90e6bf1b2876dbd5c40a25c8a9018b0cdcfc9ccc3b54c73d42221",
+  "entry": {
+    "kind": "manual",
+    "snapshot": "4d1d63ee1db90e6bf1b2876dbd5c40a25c8a9018b0cdcfc9ccc3b54c73d42221",
+    "observation": {
+      "criterion": "EDGE",
+      "status": "passed",
+      "observed": "До исправления на границах RGB 0.302, код 1. После правки Godot 4.8 Mono D3D12 Mobile, tests/edges.gd на 1280×573 прошёл в сцене мотоцикла с долей выреза 124/2560 слева, справа, а также с полями сверху и снизу. PASS background and controls, код 0. Симуляция на Windows.",
+      "key": "EDGE/POLISH/local/edge"
+    },
+    "afterFailure": "08563143975ea86273821f6097dfbd9ba301e3416282efbd82ac195d0512bfe3"
+  }
+}
