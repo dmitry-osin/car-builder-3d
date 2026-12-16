@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cwxq8aevx6pie"
+path="res://.godot/imported/Площадка для ног.wav-29476fe48bf24a186de476bbec2f152e.sample"
+
+[deps]
+
+source_file="res://Audio/ru/Площадка для ног.wav"
+dest_files=["res://.godot/imported/Площадка для ног.wav-29476fe48bf24a186de476bbec2f152e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

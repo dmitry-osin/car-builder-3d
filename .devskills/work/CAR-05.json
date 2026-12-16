@@ -1,0 +1,3177 @@
+{
+  "schemaVersion": 1,
+  "id": "CAR-05",
+  "goal": "Русская озвучка в «Моей мастерской» при выборе транспорта и деталей, похвала после сборки и отдельная громкость.",
+  "feature": {
+    "user": "Ребёнок 3–6 лет",
+    "invariants": [
+      "Один голос без наложения",
+      "Выбор не требует сети",
+      "Музыка и эффекты независимы от настройки речи"
+    ],
+    "failure": "Новый выбор во время речи или выход со сцены",
+    "recovery": "Прервать устаревшую подсказку и не воспроизводить её в следующем раунде."
+  },
+  "adr": {
+    "choice": "Подготовленные WAV по названиям из каталога, один AudioStreamPlayer и отдельная шина.",
+    "alternatives": [
+      "Системное чтение в Android",
+      "Облачный синтез при игре"
+    ],
+    "reason": "Все устройства получают одинаковые русские фразы, проверяемые до сборки APK."
+  },
+  "tasks": [
+    {
+      "id": "RU-VOICE"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "CLIPS",
+      "expected": "Для всех 29 машин, 102 уникальных названий деталей и шести похвал доступны непустые русские аудиоресурсы.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "clips",
+          "task": "RU-VOICE",
+          "type": "manual",
+          "procedure": "Проверить WAV, прослушать синтез и проверить наличие импортированных ресурсов в Godot."
+        }
+      ]
+    },
+    {
+      "id": "EVENTS",
+      "expected": "Гараж и начало сборки произносят название транспорта, выбор карточки при любом жесте произносит деталь, завершение даёт одну похвалу. Быстрый новый выбор заменяет предыдущую реплику. Закрытие и пауза прерывают речь.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "events",
+          "task": "RU-VOICE",
+          "type": "manual",
+          "procedure": "Проверить меню, начало, повтор, быстрое переключение, перенос, окончание последнего названия, похвалу, выход и следующий уровень тестовыми событиями."
+        }
+      ]
+    },
+    {
+      "id": "VOLUME",
+      "expected": "Настройки от 0 до 100 % с голосовой пробой. При нуле нет речи. Значение сохраняется отдельно от музыки и эффектов. Старый профиль с полностью отключённым звуком не становится громким.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "volume",
+          "task": "RU-VOICE",
+          "type": "manual",
+          "procedure": "В настройках изменить голос, проверить пробу, ноль, восстановление после запуска и независимость трёх уровней громкости."
+        }
+      ]
+    },
+    {
+      "id": "BUILD",
+      "expected": "Проходимы 29 уровней, экспорт Android pro.osin.games.carbuilder.app содержит все реплики и подписан.",
+      "checks": [
+        {
+          "profile": "local",
+          "check": "build",
+          "task": "RU-VOICE",
+          "type": "manual",
+          "procedure": "Прогнать tests/play.gd на 4:3 и 20:9, проверить тест вырезов, dotnet build и состав и подпись APK. Проверку физического устройства учитывать отдельно."
+        }
+      ]
+    }
+  ],
+  "fileMap": [
+    {
+      "path": "tools/voice.py",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": []
+    },
+    {
+      "path": "tools/voice.ps1",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": []
+    },
+    {
+      "path": "Audio/ru/Велосипед.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Велосипед.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Велосипед.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Колёса.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Колёса.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Колёса.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Седло.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Седло.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Седло.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Руль.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Руль.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Руль.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Педали.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Педали.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Педали.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Корзина.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Корзина.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Корзина.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мотоцикл.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мотоцикл.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Мотоцикл.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Двигатель.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Двигатель.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Двигатель.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Бак.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Бак.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Бак.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Сиденье.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Сиденье.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Сиденье.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Фара.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Фара.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Фара.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Выхлоп.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Выхлоп.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Выхлоп.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мопед.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мопед.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Мопед.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Обтекатель.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Обтекатель.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Обтекатель.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Кофр.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Кофр.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Кофр.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Легковая машина.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Легковая машина.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Легковая машина.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Коробка передач.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Коробка передач.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Коробка передач.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Кузов.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Кузов.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Кузов.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Сиденья.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Сиденья.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Сиденья.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Двери.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Двери.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Двери.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Лобовое стекло.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Лобовое стекло.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Лобовое стекло.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Фары.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Фары.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Фары.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Трактор.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Трактор.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Трактор.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Капот.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Капот.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Капот.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Кабина.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Кабина.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Кабина.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мигалка.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мигалка.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Мигалка.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Погрузчик.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Погрузчик.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Погрузчик.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мачта.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мачта.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Мачта.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Вилы.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Вилы.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Вилы.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Экскаватор.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Экскаватор.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Экскаватор.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Гусеницы.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Гусеницы.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Гусеницы.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Стрела.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Стрела.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Стрела.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Рукоять.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Рукоять.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Рукоять.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Ковш.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Ковш.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Ковш.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Автокран.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Автокран.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Автокран.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Платформа.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Платформа.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Платформа.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Крюк.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Крюк.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Крюк.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Вертолёт.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Вертолёт.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Вертолёт.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Полозья.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Полозья.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Полозья.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Корпус.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Корпус.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Корпус.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Стекло.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Стекло.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Стекло.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Хвост.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Хвост.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Хвост.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Хвостовой винт.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Хвостовой винт.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Хвостовой винт.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Несущий винт.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Несущий винт.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Несущий винт.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Катер.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Катер.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Катер.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Приборная панель.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Приборная панель.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Приборная панель.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мотор.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мотор.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Мотор.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Винт.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Винт.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Винт.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Самолёт.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Самолёт.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Самолёт.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Шасси.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Шасси.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Шасси.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Фюзеляж.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Фюзеляж.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Фюзеляж.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Крылья.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Крылья.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Крылья.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Фонарь кабины.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Фонарь кабины.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Фонарь кабины.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Каток.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Каток.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Каток.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Вилка.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Вилка.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Вилка.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Валец.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Валец.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Валец.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мусоровоз.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мусоровоз.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Мусоровоз.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Бункер.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Бункер.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Бункер.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Подъёмник.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Подъёмник.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Подъёмник.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Самосвал.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Самосвал.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Самосвал.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Борт.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Борт.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Борт.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Гидроцилиндр.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Гидроцилиндр.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Гидроцилиндр.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Автобус.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Автобус.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Автобус.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Окна.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Окна.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Окна.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Скорая помощь.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Скорая помощь.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Скорая помощь.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Эмблема.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Эмблема.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Эмблема.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Пожарная машина.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Пожарная машина.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Пожарная машина.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Отсеки.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Отсеки.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Отсеки.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Лестница.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Лестница.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Лестница.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Внедорожник.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Внедорожник.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Внедорожник.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Дуги.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Дуги.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Дуги.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Запаска.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Запаска.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Запаска.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Гоночная машина.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Гоночная машина.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Гоночная машина.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Антикрылья.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Антикрылья.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Антикрылья.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Дуга.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Дуга.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Дуга.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Номер.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Номер.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Номер.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Самокат.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Самокат.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Самокат.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Площадка для ног.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Площадка для ног.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Площадка для ног.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Тормоз.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Тормоз.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Тормоз.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Рулевая стойка.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Рулевая стойка.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Рулевая стойка.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Звонок.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Звонок.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Звонок.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Бетономешалка.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Бетономешалка.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Бетономешалка.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Опоры барабана.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Опоры барабана.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Опоры барабана.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Барабан.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Барабан.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Барабан.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Лоток.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Лоток.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Лоток.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Робот-пылесос.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Робот-пылесос.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Робот-пылесос.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Колёсики.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Колёсики.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Колёсики.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Щётки.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Щётки.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Щётки.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Крышка.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Крышка.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Крышка.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Бампер.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Бампер.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Бампер.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Датчик.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Датчик.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Датчик.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Бульдозер.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Бульдозер.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Бульдозер.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Выхлопная труба.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Выхлопная труба.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Выхлопная труба.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Подъёмники.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Подъёмники.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Подъёмники.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Отвал.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Отвал.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Отвал.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Паровоз.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Паровоз.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Паровоз.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Шатуны.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Шатуны.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Шатуны.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Котёл.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Котёл.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Котёл.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Дымовая труба.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Дымовая труба.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Дымовая труба.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Фонарь.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Фонарь.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Фонарь.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Свисток.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Свисток.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Свисток.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Скрепер.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Скрепер.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Скрепер.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Тягач.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Тягач.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Тягач.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Ковш для грунта.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Ковш для грунта.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Ковш для грунта.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Задняя стенка.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Задняя стенка.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Задняя стенка.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Срезающая кромка.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Срезающая кромка.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Срезающая кромка.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Сцепка.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Сцепка.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Сцепка.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Комбайн.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Комбайн.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Комбайн.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Зерновой бункер.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Зерновой бункер.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Зерновой бункер.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Выгрузная труба.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Выгрузная труба.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Выгрузная труба.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Жатка.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Жатка.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Жатка.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мотовило.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Мотовило.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Мотовило.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Подводная лодка.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Подводная лодка.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Подводная лодка.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Рубка.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Рубка.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Рубка.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Перископ.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Перископ.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Перископ.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Иллюминаторы.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Иллюминаторы.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Иллюминаторы.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Рули глубины.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Рули глубины.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Рули глубины.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Прожектор.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Прожектор.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Прожектор.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Луноход.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Луноход.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Луноход.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Подвеска.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Подвеска.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Подвеска.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Шесть колёс.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Шесть колёс.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Шесть колёс.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Научный модуль.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Научный модуль.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Научный модуль.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Солнечные батареи.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Солнечные батареи.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Солнечные батареи.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Камера.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Камера.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Камера.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Антенна.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Антенна.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Антенна.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Манипулятор.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Манипулятор.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Манипулятор.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Космическая ракета.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Космическая ракета.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Космическая ракета.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Носовой обтекатель.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Носовой обтекатель.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Носовой обтекатель.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Стабилизаторы.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Стабилизаторы.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Стабилизаторы.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Иллюминатор.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Иллюминатор.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Иллюминатор.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Люк.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Люк.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Люк.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Молодец!.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Молодец!.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Молодец!.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Отличная работа!.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Отличная работа!.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Отличная работа!.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Как здорово получилось!.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Как здорово получилось!.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Как здорово получилось!.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Всё готово! Так держать!.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Всё готово! Так держать!.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Всё готово! Так держать!.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Прекрасно!.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Прекрасно!.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Прекрасно!.wav"
+      ]
+    },
+    {
+      "path": "Audio/ru/Ура! Вся коллекция собрана!.wav",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "tools/voice.py",
+        "tools/voice.ps1",
+        "Art/catalog.json"
+      ]
+    },
+    {
+      "path": "Audio/ru/Ура! Вся коллекция собрана!.wav.import",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "CLIPS",
+      "dependsOn": [
+        "Audio/ru/Ура! Вся коллекция собрана!.wav"
+      ]
+    },
+    {
+      "path": "Game/Voice.cs",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "EVENTS",
+      "dependsOn": []
+    },
+    {
+      "path": "Game/Voice.cs.uid",
+      "kind": "new",
+      "owner": "RU-VOICE",
+      "criterion": "EVENTS",
+      "dependsOn": [
+        "Game/Voice.cs"
+      ]
+    },
+    {
+      "path": "Game/Garage.cs",
+      "kind": "existing",
+      "owner": "RU-VOICE",
+      "criterion": "EVENTS",
+      "dependsOn": [
+        "Game/Voice.cs",
+        "Game/Profile.cs"
+      ]
+    },
+    {
+      "path": "Game/Profile.cs",
+      "kind": "existing",
+      "owner": "RU-VOICE",
+      "criterion": "VOLUME",
+      "dependsOn": []
+    },
+    {
+      "path": "README.md",
+      "kind": "existing",
+      "owner": "RU-VOICE",
+      "criterion": "BUILD",
+      "dependsOn": []
+    },
+    {
+      "path": "tests/play.gd",
+      "kind": "existing",
+      "owner": "RU-VOICE",
+      "criterion": "BUILD",
+      "dependsOn": []
+    },
+    {
+      "path": "export_presets.cfg",
+      "kind": "existing",
+      "owner": "RU-VOICE",
+      "criterion": "BUILD",
+      "dependsOn": []
+    }
+  ],
+  "paths": [
+    "tools/voice.py",
+    "tools/voice.ps1",
+    "Audio/ru/Велосипед.wav",
+    "Audio/ru/Велосипед.wav.import",
+    "Audio/ru/Колёса.wav",
+    "Audio/ru/Колёса.wav.import",
+    "Audio/ru/Седло.wav",
+    "Audio/ru/Седло.wav.import",
+    "Audio/ru/Руль.wav",
+    "Audio/ru/Руль.wav.import",
+    "Audio/ru/Педали.wav",
+    "Audio/ru/Педали.wav.import",
+    "Audio/ru/Корзина.wav",
+    "Audio/ru/Корзина.wav.import",
+    "Audio/ru/Мотоцикл.wav",
+    "Audio/ru/Мотоцикл.wav.import",
+    "Audio/ru/Двигатель.wav",
+    "Audio/ru/Двигатель.wav.import",
+    "Audio/ru/Бак.wav",
+    "Audio/ru/Бак.wav.import",
+    "Audio/ru/Сиденье.wav",
+    "Audio/ru/Сиденье.wav.import",
+    "Audio/ru/Фара.wav",
+    "Audio/ru/Фара.wav.import",
+    "Audio/ru/Выхлоп.wav",
+    "Audio/ru/Выхлоп.wav.import",
+    "Audio/ru/Мопед.wav",
+    "Audio/ru/Мопед.wav.import",
+    "Audio/ru/Обтекатель.wav",
+    "Audio/ru/Обтекатель.wav.import",
+    "Audio/ru/Кофр.wav",
+    "Audio/ru/Кофр.wav.import",
+    "Audio/ru/Легковая машина.wav",
+    "Audio/ru/Легковая машина.wav.import",
+    "Audio/ru/Коробка передач.wav",
+    "Audio/ru/Коробка передач.wav.import",
+    "Audio/ru/Кузов.wav",
+    "Audio/ru/Кузов.wav.import",
+    "Audio/ru/Сиденья.wav",
+    "Audio/ru/Сиденья.wav.import",
+    "Audio/ru/Двери.wav",
+    "Audio/ru/Двери.wav.import",
+    "Audio/ru/Лобовое стекло.wav",
+    "Audio/ru/Лобовое стекло.wav.import",
+    "Audio/ru/Фары.wav",
+    "Audio/ru/Фары.wav.import",
+    "Audio/ru/Трактор.wav",
+    "Audio/ru/Трактор.wav.import",
+    "Audio/ru/Капот.wav",
+    "Audio/ru/Капот.wav.import",
+    "Audio/ru/Кабина.wav",
+    "Audio/ru/Кабина.wav.import",
+    "Audio/ru/Мигалка.wav",
+    "Audio/ru/Мигалка.wav.import",
+    "Audio/ru/Погрузчик.wav",
+    "Audio/ru/Погрузчик.wav.import",
+    "Audio/ru/Мачта.wav",
+    "Audio/ru/Мачта.wav.import",
+    "Audio/ru/Вилы.wav",
+    "Audio/ru/Вилы.wav.import",
+    "Audio/ru/Экскаватор.wav",
+    "Audio/ru/Экскаватор.wav.import",
+    "Audio/ru/Гусеницы.wav",
+    "Audio/ru/Гусеницы.wav.import",
+    "Audio/ru/Стрела.wav",
+    "Audio/ru/Стрела.wav.import",
+    "Audio/ru/Рукоять.wav",
+    "Audio/ru/Рукоять.wav.import",
+    "Audio/ru/Ковш.wav",
+    "Audio/ru/Ковш.wav.import",
+    "Audio/ru/Автокран.wav",
+    "Audio/ru/Автокран.wav.import",
+    "Audio/ru/Платформа.wav",
+    "Audio/ru/Платформа.wav.import",
+    "Audio/ru/Крюк.wav",
+    "Audio/ru/Крюк.wav.import",
+    "Audio/ru/Вертолёт.wav",
+    "Audio/ru/Вертолёт.wav.import",
+    "Audio/ru/Полозья.wav",
+    "Audio/ru/Полозья.wav.import",
+    "Audio/ru/Корпус.wav",
+    "Audio/ru/Корпус.wav.import",
+    "Audio/ru/Стекло.wav",
+    "Audio/ru/Стекло.wav.import",
+    "Audio/ru/Хвост.wav",
+    "Audio/ru/Хвост.wav.import",
+    "Audio/ru/Хвостовой винт.wav",
+    "Audio/ru/Хвостовой винт.wav.import",
+    "Audio/ru/Несущий винт.wav",
+    "Audio/ru/Несущий винт.wav.import",
+    "Audio/ru/Катер.wav",
+    "Audio/ru/Катер.wav.import",
+    "Audio/ru/Приборная панель.wav",
+    "Audio/ru/Приборная панель.wav.import",
+    "Audio/ru/Мотор.wav",
+    "Audio/ru/Мотор.wav.import",
+    "Audio/ru/Винт.wav",
+    "Audio/ru/Винт.wav.import",
+    "Audio/ru/Самолёт.wav",
+    "Audio/ru/Самолёт.wav.import",
+    "Audio/ru/Шасси.wav",
+    "Audio/ru/Шасси.wav.import",
+    "Audio/ru/Фюзеляж.wav",
+    "Audio/ru/Фюзеляж.wav.import",
+    "Audio/ru/Крылья.wav",
+    "Audio/ru/Крылья.wav.import",
+    "Audio/ru/Фонарь кабины.wav",
+    "Audio/ru/Фонарь кабины.wav.import",
+    "Audio/ru/Каток.wav",
+    "Audio/ru/Каток.wav.import",
+    "Audio/ru/Вилка.wav",
+    "Audio/ru/Вилка.wav.import",
+    "Audio/ru/Валец.wav",
+    "Audio/ru/Валец.wav.import",
+    "Audio/ru/Мусоровоз.wav",
+    "Audio/ru/Мусоровоз.wav.import",
+    "Audio/ru/Бункер.wav",
+    "Audio/ru/Бункер.wav.import",
+    "Audio/ru/Подъёмник.wav",
+    "Audio/ru/Подъёмник.wav.import",
+    "Audio/ru/Самосвал.wav",
+    "Audio/ru/Самосвал.wav.import",
+    "Audio/ru/Борт.wav",
+    "Audio/ru/Борт.wav.import",
+    "Audio/ru/Гидроцилиндр.wav",
+    "Audio/ru/Гидроцилиндр.wav.import",
+    "Audio/ru/Автобус.wav",
+    "Audio/ru/Автобус.wav.import",
+    "Audio/ru/Окна.wav",
+    "Audio/ru/Окна.wav.import",
+    "Audio/ru/Скорая помощь.wav",
+    "Audio/ru/Скорая помощь.wav.import",
+    "Audio/ru/Эмблема.wav",
+    "Audio/ru/Эмблема.wav.import",
+    "Audio/ru/Пожарная машина.wav",
+    "Audio/ru/Пожарная машина.wav.import",
+    "Audio/ru/Отсеки.wav",
+    "Audio/ru/Отсеки.wav.import",
+    "Audio/ru/Лестница.wav",
+    "Audio/ru/Лестница.wav.import",
+    "Audio/ru/Внедорожник.wav",
+    "Audio/ru/Внедорожник.wav.import",
+    "Audio/ru/Дуги.wav",
+    "Audio/ru/Дуги.wav.import",
+    "Audio/ru/Запаска.wav",
+    "Audio/ru/Запаска.wav.import",
+    "Audio/ru/Гоночная машина.wav",
+    "Audio/ru/Гоночная машина.wav.import",
+    "Audio/ru/Антикрылья.wav",
+    "Audio/ru/Антикрылья.wav.import",
+    "Audio/ru/Дуга.wav",
+    "Audio/ru/Дуга.wav.import",
+    "Audio/ru/Номер.wav",
+    "Audio/ru/Номер.wav.import",
+    "Audio/ru/Самокат.wav",
+    "Audio/ru/Самокат.wav.import",
+    "Audio/ru/Площадка для ног.wav",
+    "Audio/ru/Площадка для ног.wav.import",
+    "Audio/ru/Тормоз.wav",
+    "Audio/ru/Тормоз.wav.import",
+    "Audio/ru/Рулевая стойка.wav",
+    "Audio/ru/Рулевая стойка.wav.import",
+    "Audio/ru/Звонок.wav",
+    "Audio/ru/Звонок.wav.import",
+    "Audio/ru/Бетономешалка.wav",
+    "Audio/ru/Бетономешалка.wav.import",
+    "Audio/ru/Опоры барабана.wav",
+    "Audio/ru/Опоры барабана.wav.import",
+    "Audio/ru/Барабан.wav",
+    "Audio/ru/Барабан.wav.import",
+    "Audio/ru/Лоток.wav",
+    "Audio/ru/Лоток.wav.import",
+    "Audio/ru/Робот-пылесос.wav",
+    "Audio/ru/Робот-пылесос.wav.import",
+    "Audio/ru/Колёсики.wav",
+    "Audio/ru/Колёсики.wav.import",
+    "Audio/ru/Щётки.wav",
+    "Audio/ru/Щётки.wav.import",
+    "Audio/ru/Крышка.wav",
+    "Audio/ru/Крышка.wav.import",
+    "Audio/ru/Бампер.wav",
+    "Audio/ru/Бампер.wav.import",
+    "Audio/ru/Датчик.wav",
+    "Audio/ru/Датчик.wav.import",
+    "Audio/ru/Бульдозер.wav",
+    "Audio/ru/Бульдозер.wav.import",
+    "Audio/ru/Выхлопная труба.wav",
+    "Audio/ru/Выхлопная труба.wav.import",
+    "Audio/ru/Подъёмники.wav",
+    "Audio/ru/Подъёмники.wav.import",
+    "Audio/ru/Отвал.wav",
+    "Audio/ru/Отвал.wav.import",
+    "Audio/ru/Паровоз.wav",
+    "Audio/ru/Паровоз.wav.import",
+    "Audio/ru/Шатуны.wav",
+    "Audio/ru/Шатуны.wav.import",
+    "Audio/ru/Котёл.wav",
+    "Audio/ru/Котёл.wav.import",
+    "Audio/ru/Дымовая труба.wav",
+    "Audio/ru/Дымовая труба.wav.import",
+    "Audio/ru/Фонарь.wav",
+    "Audio/ru/Фонарь.wav.import",
+    "Audio/ru/Свисток.wav",
+    "Audio/ru/Свисток.wav.import",
+    "Audio/ru/Скрепер.wav",
+    "Audio/ru/Скрепер.wav.import",
+    "Audio/ru/Тягач.wav",
+    "Audio/ru/Тягач.wav.import",
+    "Audio/ru/Ковш для грунта.wav",
+    "Audio/ru/Ковш для грунта.wav.import",
+    "Audio/ru/Задняя стенка.wav",
+    "Audio/ru/Задняя стенка.wav.import",
+    "Audio/ru/Срезающая кромка.wav",
+    "Audio/ru/Срезающая кромка.wav.import",
+    "Audio/ru/Сцепка.wav",
+    "Audio/ru/Сцепка.wav.import",
+    "Audio/ru/Комбайн.wav",
+    "Audio/ru/Комбайн.wav.import",
+    "Audio/ru/Зерновой бункер.wav",
+    "Audio/ru/Зерновой бункер.wav.import",
+    "Audio/ru/Выгрузная труба.wav",
+    "Audio/ru/Выгрузная труба.wav.import",
+    "Audio/ru/Жатка.wav",
+    "Audio/ru/Жатка.wav.import",
+    "Audio/ru/Мотовило.wav",
+    "Audio/ru/Мотовило.wav.import",
+    "Audio/ru/Подводная лодка.wav",
+    "Audio/ru/Подводная лодка.wav.import",
+    "Audio/ru/Рубка.wav",
+    "Audio/ru/Рубка.wav.import",
+    "Audio/ru/Перископ.wav",
+    "Audio/ru/Перископ.wav.import",
+    "Audio/ru/Иллюминаторы.wav",
+    "Audio/ru/Иллюминаторы.wav.import",
+    "Audio/ru/Рули глубины.wav",
+    "Audio/ru/Рули глубины.wav.import",
+    "Audio/ru/Прожектор.wav",
+    "Audio/ru/Прожектор.wav.import",
+    "Audio/ru/Луноход.wav",
+    "Audio/ru/Луноход.wav.import",
+    "Audio/ru/Подвеска.wav",
+    "Audio/ru/Подвеска.wav.import",
+    "Audio/ru/Шесть колёс.wav",
+    "Audio/ru/Шесть колёс.wav.import",
+    "Audio/ru/Научный модуль.wav",
+    "Audio/ru/Научный модуль.wav.import",
+    "Audio/ru/Солнечные батареи.wav",
+    "Audio/ru/Солнечные батареи.wav.import",
+    "Audio/ru/Камера.wav",
+    "Audio/ru/Камера.wav.import",
+    "Audio/ru/Антенна.wav",
+    "Audio/ru/Антенна.wav.import",
+    "Audio/ru/Манипулятор.wav",
+    "Audio/ru/Манипулятор.wav.import",
+    "Audio/ru/Космическая ракета.wav",
+    "Audio/ru/Космическая ракета.wav.import",
+    "Audio/ru/Носовой обтекатель.wav",
+    "Audio/ru/Носовой обтекатель.wav.import",
+    "Audio/ru/Стабилизаторы.wav",
+    "Audio/ru/Стабилизаторы.wav.import",
+    "Audio/ru/Иллюминатор.wav",
+    "Audio/ru/Иллюминатор.wav.import",
+    "Audio/ru/Люк.wav",
+    "Audio/ru/Люк.wav.import",
+    "Audio/ru/Молодец!.wav",
+    "Audio/ru/Молодец!.wav.import",
+    "Audio/ru/Отличная работа!.wav",
+    "Audio/ru/Отличная работа!.wav.import",
+    "Audio/ru/Как здорово получилось!.wav",
+    "Audio/ru/Как здорово получилось!.wav.import",
+    "Audio/ru/Всё готово! Так держать!.wav",
+    "Audio/ru/Всё готово! Так держать!.wav.import",
+    "Audio/ru/Прекрасно!.wav",
+    "Audio/ru/Прекрасно!.wav.import",
+    "Audio/ru/Ура! Вся коллекция собрана!.wav",
+    "Audio/ru/Ура! Вся коллекция собрана!.wav.import",
+    "Game/Voice.cs",
+    "Game/Voice.cs.uid",
+    "Game/Garage.cs",
+    "Game/Profile.cs",
+    "README.md",
+    "tests/play.gd",
+    "export_presets.cfg"
+  ]
+}

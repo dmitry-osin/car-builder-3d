@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://wm3vj8flussx"
+path="res://.godot/imported/Научный модуль.wav-7d792247e445266feeefacdf216481c9.sample"
+
+[deps]
+
+source_file="res://Audio/ru/Научный модуль.wav"
+dest_files=["res://.godot/imported/Научный модуль.wav-7d792247e445266feeefacdf216481c9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

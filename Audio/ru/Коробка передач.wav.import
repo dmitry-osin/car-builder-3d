@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bwv68gwyp6ata"
+path="res://.godot/imported/Коробка передач.wav-99541a161d98a79a19c64c95e1533b99.sample"
+
+[deps]
+
+source_file="res://Audio/ru/Коробка передач.wav"
+dest_files=["res://.godot/imported/Коробка передач.wav-99541a161d98a79a19c64c95e1533b99.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

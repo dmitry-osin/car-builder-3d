@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bu0ka07roxacm"
+path="res://.godot/imported/Пожарная машина.wav-2659401b02d42fff1d3868c777ba2eba.sample"
+
+[deps]
+
+source_file="res://Audio/ru/Пожарная машина.wav"
+dest_files=["res://.godot/imported/Пожарная машина.wav-2659401b02d42fff1d3868c777ba2eba.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

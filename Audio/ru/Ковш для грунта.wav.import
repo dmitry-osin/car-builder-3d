@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cqsk7es0jcw8"
+path="res://.godot/imported/Ковш для грунта.wav-4dfb7b70e536da16cf60fca5d23434b8.sample"
+
+[deps]
+
+source_file="res://Audio/ru/Ковш для грунта.wav"
+dest_files=["res://.godot/imported/Ковш для грунта.wav-4dfb7b70e536da16cf60fca5d23434b8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

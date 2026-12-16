@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ix45t3jmbuis"
+path="res://.godot/imported/Скорая помощь.wav-04df308f936a17ac7f9de2f9dde3ec0c.sample"
+
+[deps]
+
+source_file="res://Audio/ru/Скорая помощь.wav"
+dest_files=["res://.godot/imported/Скорая помощь.wav-04df308f936a17ac7f9de2f9dde3ec0c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

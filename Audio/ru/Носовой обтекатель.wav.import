@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://chb183ky0knnp"
+path="res://.godot/imported/Носовой обтекатель.wav-88ccf7f6239d0d949956aa152ffcfce2.sample"
+
+[deps]
+
+source_file="res://Audio/ru/Носовой обтекатель.wav"
+dest_files=["res://.godot/imported/Носовой обтекатель.wav-88ccf7f6239d0d949956aa152ffcfce2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
