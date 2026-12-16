@@ -5,6 +5,7 @@ public sealed class Profile
 {
     public int Version { get; set; } = 1;
     public int Volume { get; set; } = 65;
+    public int MusicVolume { get; set; } = 40;
     public int Speed { get; set; } = 100;
     public bool High { get; set; } = true;
     public HashSet<string> Done { get; set; } = [];
@@ -34,6 +35,9 @@ public sealed class Profile
                 var data = JsonSerializer.Deserialize<Profile>(json);
                 if (data is not { Version: 1, Work: not null, Done: not null }) continue;
                 data.Volume = Math.Clamp(data.Volume, 0, 100);
+                if (data.Volume == 0 && !doc.RootElement.TryGetProperty("MusicVolume",out _))
+                    data.MusicVolume = 0;
+                data.MusicVolume = Math.Clamp(data.MusicVolume, 0, 100);
                 data.Speed = Math.Clamp(data.Speed, 50, 150);
                 foreach (var v in list)
                 {

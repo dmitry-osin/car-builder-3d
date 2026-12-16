@@ -9,6 +9,7 @@ public partial class Garage : Node
     private readonly Backdrop background = new();
     private readonly Stage stage = new();
     private readonly Sound sound = new();
+    private readonly Music music = new() { Name="Music" };
     private readonly Dictionary<Control,Part> cards = [];
     private Vehicle[] list = null!;
     private Profile profile = null!;
@@ -34,7 +35,12 @@ public partial class Garage : Node
         string path = test ? "res://.godot/playtest.json" : "user://garage.json";
         profile = Profile.Load(ProjectSettings.GlobalizePath(path),list);
         index = profile.Available(list);
+        Music.EnsureBus("Effects");
+        Music.EnsureBus("Music");
+        sound.Bus = "Effects";
         AddChild(sound);
+        AddChild(music);
+        music.SetTheme(false,profile.MusicVolume);
         AddChild(root);
         root.AddChild(background);
         background.MouseFilter = Control.MouseFilterEnum.Ignore;
@@ -80,6 +86,7 @@ public partial class Garage : Node
     {
         CancelGesture();
         page = next;
+        music.SetTheme(page is Page.Build or Page.Finish,profile.MusicVolume);
         first = 0;
         if (page == Page.Menu)
         {
@@ -275,23 +282,25 @@ public partial class Garage : Node
         }
         void Row(string id,string label,int row,int value,int step,int min,int max,Action<int> change)
         {
-            float y=207+row*145;
+            float y=185+row*110;
             Text(ui,label,R(M-355,y,348,74),26);
             void Adjust(int d)
             {
                 change(Math.Clamp(value+d*step,min,max));
                 profile.Save();
-                sound.Ring(profile.Volume);
+                if (id=="Music") music.SetTheme(false,profile.MusicVolume);
+                else sound.Ring(profile.Volume);
                 Render();
             }
             Key(ui,id+"Down",R(M+15,y,74,74),()=>Adjust(-1),Blue,Mark.Minus);
             Text(ui,value+" %",R(M+95,y,151,74),27);
             Key(ui,id+"Up",R(M+255,y,74,74),()=>Adjust(1),Blue,Mark.Plus);
         }
-        Row("Volume","Громкость",0,profile.Volume,10,0,100,v=>profile.Volume=v);
-        Row("Speed","Скорость поворота",1,profile.Speed,25,50,150,v=>profile.Speed=v);
-        Text(ui,"Качество графики",R(M-355,497,348,74),26);
-        var quality=Key(ui,"Quality",R(M+15,497,314,74),()=>
+        Row("Volume","Звуки игры",0,profile.Volume,10,0,100,v=>profile.Volume=v);
+        Row("Music","Музыка",1,profile.MusicVolume,10,0,100,v=>profile.MusicVolume=v);
+        Row("Speed","Скорость поворота",2,profile.Speed,25,50,150,v=>profile.Speed=v);
+        Text(ui,"Качество графики",R(M-355,515,348,74),26);
+        var quality=Key(ui,"Quality",R(M+15,515,314,74),()=>
         {
             profile.High=!profile.High;
             profile.Save(); stage.Quality(profile.High); Render();
@@ -309,6 +318,10 @@ public partial class Garage : Node
     {
         if (!IsNodeReady()) return;
         if (what==NotificationWMGoBackRequest) Back();
+        if (what==NotificationApplicationPaused || what==NotificationApplicationFocusOut)
+            music.Suspend(true);
+        if (what==NotificationApplicationResumed || what==NotificationApplicationFocusIn)
+            music.Suspend(false);
         if (what==NotificationApplicationPaused || what==NotificationApplicationFocusOut || what==NotificationWMWindowFocusOut)
             CancelGesture();
     }

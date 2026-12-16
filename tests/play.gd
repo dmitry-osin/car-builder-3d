@@ -81,6 +81,17 @@ func saved():
 
 func run():
     await restart()
+    var menu = app.get_node("Music/Menu")
+    var music = app.get_node("Music/Build")
+    check(menu.playing and not music.playing, "menu music")
+    check(menu.stream != music.stream, "two scores")
+    for player in [menu, music]:
+        check(player.stream.loop_mode == AudioStreamWAV.LOOP_FORWARD, "loop mode")
+        check(player.stream.loop_end > player.stream.mix_rate * 30, "track length")
+    app.notification(MainLoop.NOTIFICATION_APPLICATION_PAUSED)
+    check(menu.stream_paused,"pause music")
+    app.notification(MainLoop.NOTIFICATION_APPLICATION_RESUMED)
+    check(menu.playing and not menu.stream_paused,"resume music")
     print("Viewport ",root.get_visible_rect())
     check(root.get_visible_rect().size.y == 720,"viewport height")
     await shot("menu")
@@ -94,6 +105,10 @@ func run():
     await tap("Settings")
     await shot("settings")
     await tap("VolumeDown")
+    for press in 4: await tap("MusicDown")
+    check(saved().MusicVolume == 0 and not menu.playing and not music.playing,"music off")
+    await tap("MusicUp")
+    check(menu.playing and saved().MusicVolume == 10,"music on")
     await tap("SpeedUp")
     await tap("Quality")
     check(saved().Volume == 55 and saved().Speed == 125 and not saved().High,"settings")
@@ -101,6 +116,8 @@ func run():
     await tap("Back")
     await tap("Play")
     await tap("Card0")
+    await create_timer(.48).timeout
+    check(music.playing and not menu.playing and music.volume_linear > 0,"round music")
     await shot("hint")
     var miss = Vector2(135,270)
     pointer(miss,true)
@@ -116,6 +133,7 @@ func run():
     move(finger,center("Target"))
     app.notification(MainLoop.NOTIFICATION_APPLICATION_FOCUS_OUT)
     pointer(center("Target"),false)
+    app.notification(MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN)
     check(node("Progress").text == "0 / 5","interruption")
     await tap("Home")
     await tap("Play")
@@ -142,6 +160,8 @@ func run():
             check(node("Progress").text == "%d / %d" % [j+1,count],"fit "+vehicle.Id+str(j))
             if i==0 and j==0:
                 await restart()
+                await create_timer(.25).timeout
+                check(is_equal_approx(app.get_node("Music/Menu").volume_linear,.045),"music reload")
                 await tap("Play")
                 check(node("Progress").text == "1 / 5","restore")
                 await tap("Card0")
