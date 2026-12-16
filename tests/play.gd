@@ -101,6 +101,17 @@ func run():
     await tap("About")
     check(node("Title").text == "Об авторе","author page")
     await shot("about")
+    await tap("GitHub")
+    await tap("CancelLink")
+    await tap("Website")
+    await tap("Back")
+    check(not app.has_meta("preview_uri") and node("Email") != null,"cancel leaving game")
+    var destinations = {"Email":"mailto:d@osin.pro","GitHub":"https://github.com/dmitry-osin","Website":"https://osin.app"}
+    for link in destinations:
+        await tap(link)
+        check(node("OpenLink") != null and node("GitHub") == null,"link confirmation")
+        await tap("OpenLink")
+        check(app.get_meta("preview_uri","") == destinations[link],"URI "+link)
     await tap("Back")
     await tap("Settings")
     await shot("settings")

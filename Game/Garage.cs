@@ -13,6 +13,7 @@ public partial class Garage : Node
     private readonly Dictionary<Control,Part> cards = [];
     private Vehicle[] list = null!;
     private Profile profile = null!;
+    private Contacts contacts = null!;
     private Control ui = null!;
     private Control? target, drag;
     private Label? caption;
@@ -32,6 +33,7 @@ public partial class Garage : Node
     {
         list = Vehicle.Catalog();
         bool test = OS.HasFeature("editor") && OS.GetCmdlineUserArgs().Contains("--workshop-test");
+        contacts = new Contacts(test ? PreviewLink : OS.ShellOpen,Render);
         string path = test ? "res://.godot/playtest.json" : "user://garage.json";
         profile = Profile.Load(ProjectSettings.GlobalizePath(path),list);
         index = profile.Available(list);
@@ -53,6 +55,12 @@ public partial class Garage : Node
     }
 
     public override void _ExitTree() => GetViewport().SizeChanged -= Layout;
+
+    private Error PreviewLink(string uri)
+    {
+        SetMeta("preview_uri",uri);
+        return Error.Ok;
+    }
 
     private void Layout()
     {
@@ -272,12 +280,7 @@ public partial class Garage : Node
         Plate(ui,R(M-375,153,750,476),"fffef4",42,10);
         if(page==Page.About)
         {
-            Put(ui,new TextureRect { Texture=GD.Load<Texture2D>("res://Art/buttons.svg"),
-                ExpandMode=TextureRect.ExpandModeEnum.IgnoreSize },R(M-67,174,134,134),"Logo");
-            Text(ui,"Dmitry Osin",R(M-320,313,640,65),42);
-            Text(ui,"d@osin.pro",R(M-320,395,640,52),27);
-            Text(ui,"github.com/dmitry-osin",R(M-320,452,640,52),27);
-            Text(ui,"osin.app",R(M-320,509,640,52),27);
+            contacts.Draw(ui,M);
             return;
         }
         void Row(string id,string label,int row,int value,int step,int min,int max,Action<int> change)
@@ -310,6 +313,7 @@ public partial class Garage : Node
 
     private void Back()
     {
+        if(page==Page.About && contacts.Cancel()) return;
         if(page!=Page.Menu) Show(Page.Menu);
         else GetTree().Quit();
     }
